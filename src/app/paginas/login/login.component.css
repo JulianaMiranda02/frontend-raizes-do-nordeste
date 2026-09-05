@@ -35,5 +35,8 @@ mat-form-field {
 /* Botão */
 button {
   width: 100%;
+}
+
+.botao-entrar {
   margin-bottom: 12px;
 }

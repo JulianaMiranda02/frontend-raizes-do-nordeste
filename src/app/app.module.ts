@@ -9,6 +9,9 @@ import {MatInputModule} from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CadastroComponent } from './paginas/cadastro/cadastro.component';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+
+
 
 
 @NgModule({
@@ -25,7 +28,9 @@ import { CadastroComponent } from './paginas/cadastro/cadastro.component';
     // Componentes do Material
     MatInputModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
+    MatCheckboxModule
+   
     
   ],
   providers: [],

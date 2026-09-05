@@ -1,0 +1,30 @@
+/* =========================
+   ORGANIZAÇÃO DA TELA
+   ========================= */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+/* Formulário */
+form {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Campos */
+mat-form-field {
+  width: 100%;
+}
+
+/* Botão */
+button {
+  width: 100%;
+}
+
+.check {
+  margin-bottom: 20px;
+}

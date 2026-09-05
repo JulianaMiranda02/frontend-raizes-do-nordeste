@@ -1,1 +1,52 @@
-<p>cadastro works!</p>
+<h1>Criar conta</h1>
+<form>
+    <mat-form-field>
+        <mat-label>Nome e sobrenome</mat-label>
+        <input matInput>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Senha</mat-label>
+        <input matInput [type]="esconderSenha ? 'password' : 'text'">
+
+        <button mat-icon-button matSuffix type="button" (click)="esconderSenha = !esconderSenha">
+            <mat-icon>
+                {{ esconderSenha ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+        </button>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Confirmar senha</mat-label>
+        <input matInput [type]="esconderConfirmar ? 'password' : 'text'">
+
+        <button mat-icon-button matSuffix type="button" (click)="esconderConfirmar = !esconderConfirmar">
+
+            <mat-icon>
+                {{ esconderConfirmar ? 'visibility_off' : 'visibility' }}
+            </mat-icon>
+
+        </button>
+    </mat-form-field>
+
+    <div class="check">
+        <section>
+            <mat-checkbox>Li e concordo com Política
+                de Privacidade e com uso dos meus dados (LGPD)</mat-checkbox>
+        </section>
+    </div>
+
+    <div class="check">
+        <section>
+            <mat-checkbox>Aceito receber promoções
+                e campanhas personalizadas</mat-checkbox>
+        </section>
+    </div>
+
+    <button mat-raised-button color="primary">Cadastrar</button>
+</form>
