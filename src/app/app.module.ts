@@ -10,6 +10,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CadastroComponent } from './paginas/cadastro/cadastro.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MenuDesktopComponent } from './componentes/menu-desktop/menu-desktop.component';
+import { CardapioComponent } from './paginas/cardapio/cardapio.component';
+import { MatCardModule } from '@angular/material/card';
+
 
 
 
@@ -18,7 +22,11 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
   declarations: [
     AppComponent,
     LoginComponent,
-    CadastroComponent
+    CadastroComponent,
+    MenuDesktopComponent,
+    CardapioComponent,
+    
+    
   ],
   imports: [
     BrowserModule,
@@ -29,8 +37,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    MatCheckboxModule
-   
+    MatCheckboxModule,
+    MatCardModule
+     
     
   ],
   providers: [],

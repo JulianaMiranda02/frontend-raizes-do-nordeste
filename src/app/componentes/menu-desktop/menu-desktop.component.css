@@ -1,0 +1,43 @@
+.cabecalho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 40px;
+  height: 100px; 
+  border-bottom: 1px solid #ccc;
+}
+
+.cabecalho h1 {
+  font-size: 20px;
+  color: #333;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.menu a { 
+  color: #333;
+  font-size: 16px;
+}
+
+.menu a:hover {
+  color: #4758b8;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
