@@ -1,0 +1,10 @@
+
+<mat-form-field appearance="fill" class="caixa-selecao">
+  <mat-label>Selecione a unidade</mat-label>
+  <mat-select>
+    <mat-option *ngFor="let unidade of unidades" [value]="unidade.value">
+      {{unidade.viewValue}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+

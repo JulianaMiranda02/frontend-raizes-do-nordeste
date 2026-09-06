@@ -1,3 +1,4 @@
+import { MatSelectModule } from '@angular/material/select';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -13,9 +14,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MenuDesktopComponent } from './componentes/menu-desktop/menu-desktop.component';
 import { CardapioComponent } from './paginas/cardapio/cardapio.component';
 import { MatCardModule } from '@angular/material/card';
-
-
-
+import { SeletorUnidadeComponent } from './componentes/seletor-unidade/seletor-unidade.component';
 
 
 @NgModule({
@@ -25,7 +24,7 @@ import { MatCardModule } from '@angular/material/card';
     CadastroComponent,
     MenuDesktopComponent,
     CardapioComponent,
-    
+    SeletorUnidadeComponent,
     
   ],
   imports: [
@@ -38,7 +37,8 @@ import { MatCardModule } from '@angular/material/card';
     MatButtonModule,
     MatIconModule,
     MatCheckboxModule,
-    MatCardModule
+    MatCardModule,
+    MatSelectModule
      
     
   ],

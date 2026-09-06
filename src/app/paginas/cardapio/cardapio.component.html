@@ -1,58 +1,48 @@
 <app-menu-desktop></app-menu-desktop>
 
-<div class="menu">
-    <!-- o dropdown de selecionar unidade
- precisa ser componente independente na pasta components.
- usar solucao completa com material usando for, em uma lista de unidades
- definida no .ts -->
-    <mat-form-field appearance="fill">
-        <select matNativeControl required>
-            <option value="" disabled selected>Selecione a unidade</option>
-            <option value="recife">Recife – Centro</option>
-            <option value="boa-vista">Recife – Boa Vista</option>
-            <option value="coelhos">Recife – Coelhos</option>
-        </select>
-    </mat-form-field>
+<div class="container">
+    <div class="menu">
+        <app-seletor-unidade></app-seletor-unidade>
 
+        <button mat-raised-button>Tapioca</button>
+        <button mat-raised-button>Café</button>
+        <button mat-raised-button>Bolos e Tortas</button>
+        <button mat-raised-button>Bebidas</button>
+        <button mat-raised-button>Pães</button>
+    </div>
 
-    <button mat-raised-button>Tapioca</button>
-    <button mat-raised-button>Café</button>
-    <button mat-raised-button>Bolos e Tortas</button>
-    <button mat-raised-button>Bebidas</button>
-    <button mat-raised-button>Pães</button>
-</div>
+    <div class="conteudo-cardapio">
+        <h1>Cardápio</h1>
+        <div class="cards">
+            <mat-card class="card">
+                <img mat-card-image src="assets/tapioca/tapioca-presunto.png" alt="Photo of a Shiba Inu">
+                <mat-card-content>
+                    <mat-card-title>Tapioca de presunto e queijo</mat-card-title>
+                    <p>
+                        Presunto e queijo derretido em um recheio clássico e saboroso.
+                    </p>
+                    <p>R$ 15,00</p>
+                </mat-card-content>
 
-<div class="conteudo-cardapio">
-    <h1>Cardápio</h1>
-    <div class="cards">
-        <mat-card class="card">
-            <img mat-card-image src="assets/tapioca/tapioca-presunto.png" alt="Photo of a Shiba Inu">
-            <mat-card-content>
-                <mat-card-title>Tapioca de presunto e queijo</mat-card-title>
-                <p>
-                    Presunto e queijo derretido em um recheio clássico e saboroso.
-                </p>
-                <p>R$ 15,00</p>
-            </mat-card-content>
+                <mat-card-actions>
+                    <div class="quantidade">
+                        <span>Qtd:</span>
+                        <button mat-icon-button type="button">
+                            <mat-icon>remove</mat-icon>
+                        </button>
+                        <span class="valor">
+                            1
+                        </span>
+                        <button mat-icon-button type="button">
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </div>
 
-            <mat-card-actions>
-                <div class="quantidade">
-                    <span>Quantidade:</span>
-                    <button mat-icon-button type="button">
-                        <mat-icon>remove</mat-icon>
+                    <button mat-raised-button color="primary">
+                        Adicionar
                     </button>
-                    <span class="valor">
-                        1
-                    </span>
-                    <button mat-icon-button type="button">
-                        <mat-icon>add</mat-icon>
-                    </button>
-                </div>
-
-                <button mat-raised-button color="primary">
-                    Adicionar
-                </button>
-            </mat-card-actions>
-        </mat-card>
+                </mat-card-actions>
+            </mat-card>
+        </div>
     </div>
 </div>

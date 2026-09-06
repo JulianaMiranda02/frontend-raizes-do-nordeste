@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 270px;
+  width: 100%;
 }
 
 .menu button {
@@ -10,7 +10,7 @@
 }
 
 .card {
-  max-width: 300px;
+  width: 100%;
 }
 
 .quantidade {
@@ -43,5 +43,33 @@ mat-card-actions > button {
 .cards {
   display: flex;
   flex-wrap: wrap;
-  gap:16px
+  gap: 16px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  padding: 0px 15px;
+}
+
+.conteudo-cardapio {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+    align-items: unset;
+    padding: 0px 40px;
+  }
+  .menu {
+    width: 270px;
+  }
+
+  .card {
+    width: 280px;
+  }
 }
