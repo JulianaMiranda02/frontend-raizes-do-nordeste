@@ -6,7 +6,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { LoginComponent } from './paginas/login/login.component';
-import {MatInputModule} from '@angular/material/input';
+import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CadastroComponent } from './paginas/cadastro/cadastro.component';
@@ -15,7 +15,8 @@ import { MenuDesktopComponent } from './componentes/menu-desktop/menu-desktop.co
 import { CardapioComponent } from './paginas/cardapio/cardapio.component';
 import { MatCardModule } from '@angular/material/card';
 import { SeletorUnidadeComponent } from './componentes/seletor-unidade/seletor-unidade.component';
-
+import { MenuMobileComponent } from './componentes/menu-mobile/menu-mobile.component';
+import { MatSidenavModule } from '@angular/material/sidenav';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,7 @@ import { SeletorUnidadeComponent } from './componentes/seletor-unidade/seletor-u
     MenuDesktopComponent,
     CardapioComponent,
     SeletorUnidadeComponent,
-    
+    MenuMobileComponent,
   ],
   imports: [
     BrowserModule,
@@ -38,11 +39,10 @@ import { SeletorUnidadeComponent } from './componentes/seletor-unidade/seletor-u
     MatIconModule,
     MatCheckboxModule,
     MatCardModule,
-    MatSelectModule
-     
-    
+    MatSelectModule,
+    MatSidenavModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
