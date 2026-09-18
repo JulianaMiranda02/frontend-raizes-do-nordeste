@@ -1,5 +1,6 @@
+import { MatDrawer } from '@angular/material/sidenav';
 import { MenuService } from './menu.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +9,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AppComponent implements OnInit {
   title = 'raizes-do-nordeste';
+  @ViewChild('drawer') drawer!: MatDrawer;
 
   constructor(private menuService: MenuService){
 
@@ -15,7 +17,7 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     this.menuService.HamburguerClick.subscribe(() => {
-      console.log('AppComponent recebeu uma notificação do HamburguerClick')
+      this.drawer.toggle()
     })
   }
 }
