@@ -1,6 +1,19 @@
 <mat-drawer-container class="container" autosize>
     <mat-drawer #drawer mode="over">
-        Menu de navegacao
+        <!-- Logo e título -->
+        <header class="cabecalho">
+            <div class="logo-area">
+                <img src="/assets/logo-raizes-nordeste.png" alt="Logo Raízes do Nordeste" class="logo">
+                <h1>Raízes do Nordeste</h1>
+            </div>
+        </header>
+        <!-- Menu -->
+        <nav class="menu">
+            <a (click)="fecharMenu()" routerLink="/cardapio">Cardápio</a>
+            <a (click)="fecharMenu()" routerLink="/pedidos">Meus pedidos</a>
+            <a (click)="fecharMenu()" routerLink="/fidelidade">Fidelidade</a>
+            <a (click)="fecharMenu()" routerLink="/conta">Conta</a>
+        </nav>
     </mat-drawer>
     <router-outlet></router-outlet>
 </mat-drawer-container>

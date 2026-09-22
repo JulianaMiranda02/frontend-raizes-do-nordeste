@@ -59,6 +59,17 @@ mat-card-actions > button {
   width: 100%;
 }
 
+/* Por padrão, esconde o menu desktop */
+.menu-mobile {
+  display: block;
+}
+
+/* Menu desktop esconde */
+.menu-desktop {
+  display: none;
+}
+
+/* Quando for Desktop */
 @media (min-width: 768px) {
   .container {
     flex-direction: row;
@@ -71,5 +82,13 @@ mat-card-actions > button {
 
   .card {
     width: 280px;
+  }
+
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
   }
 }

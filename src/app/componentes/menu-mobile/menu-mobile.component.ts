@@ -16,4 +16,8 @@ export class MenuMobileComponent {
   clicouHamburguer(){
     this.menuService.HamburguerClick.next();
   }
+
+  clicouCarrinho(){
+    
+  }
 }
