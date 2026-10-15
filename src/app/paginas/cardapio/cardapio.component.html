@@ -19,15 +19,18 @@
 
     <div class="conteudo-cardapio">
         <h1>Cardápio</h1>
-        <div class="cards">
-            <mat-card class="card">
-                <img mat-card-image src="assets/tapioca/tapioca-presunto.png" alt="Photo of a Shiba Inu">
+        <p *ngIf="carregando">Carregando produtos...</p>
+        <p *ngIf="erro"> {{ erro }} </p>
+        
+        <div class="cards" *ngIf="!carregando && !erro">
+            <mat-card class="card" *ngFor="let produto of produtos">
+                <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
                 <mat-card-content>
-                    <mat-card-title>Tapioca de presunto e queijo</mat-card-title>
+                    <mat-card-title>{{produto.nome}}</mat-card-title>
                     <p>
-                        Presunto e queijo derretido em um recheio clássico e saboroso.
+                        {{produto.categoria}}
                     </p>
-                    <p>R$ 15,00</p>
+                    <p>R$ {{ produto.preco }}</p>
                 </mat-card-content>
 
                 <mat-card-actions>

@@ -17,6 +17,7 @@ import { MatCardModule } from '@angular/material/card';
 import { SeletorUnidadeComponent } from './componentes/seletor-unidade/seletor-unidade.component';
 import { MenuMobileComponent } from './componentes/menu-mobile/menu-mobile.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    HttpClientModule,
 
     // Componentes do Material
     MatInputModule,
