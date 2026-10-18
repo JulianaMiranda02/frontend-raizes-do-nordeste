@@ -34,8 +34,16 @@ export class CardapioComponent implements OnInit {
   clicouBotaoCategoria(categoria: string) {
     if (this.categoriaSelecionada === categoria) {
       this.categoriaSelecionada = '';
+      this.produtos_filtro = this.produtos;
+      return;
     } else {
       this.categoriaSelecionada = categoria;
     }
+
+    this.produtos_filtro = this.produtos.filter(function(produto){
+      return produto.categoria === categoria;
+    })
   }
+
+
 }
