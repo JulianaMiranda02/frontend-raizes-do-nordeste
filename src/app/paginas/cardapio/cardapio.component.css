@@ -1,3 +1,4 @@
+/* Menu lateral */
 .menu {
   display: flex;
   flex-direction: column;
@@ -10,7 +11,23 @@
 }
 
 .card {
+   width: 100%;
+  
+}
+
+.card img {
   width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.titulo-produto{
+  font-size: 17px;
+  line-height: 24px;
+  height: 30px;
+  padding-top: 5px;
+  overflow: hidden;
+  text-align: justify;
 }
 
 .quantidade {
@@ -42,7 +59,7 @@ mat-card-actions > button {
 
 .cards {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap; 
   gap: 16px;
 }
 

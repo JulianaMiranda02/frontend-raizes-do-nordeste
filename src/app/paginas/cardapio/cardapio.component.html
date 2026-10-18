@@ -26,7 +26,7 @@
             <mat-card class="card" *ngFor="let produto of produtos">
                 <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
                 <mat-card-content>
-                    <mat-card-title>{{produto.nome}}</mat-card-title>
+                    <mat-card-title class="titulo-produto">{{produto.nome}}</mat-card-title>
                     <p>
                         {{produto.categoria}}
                     </p>
