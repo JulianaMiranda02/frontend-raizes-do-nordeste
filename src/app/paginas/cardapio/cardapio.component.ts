@@ -8,10 +8,11 @@ import { ProdutosService } from '../../services/produtos.service';
 })
 export class CardapioComponent implements OnInit {
   produtos: any[] = [];
+  produtos_filtro: any[] = [];
+
   carregando = true;
   erro = '';
-  
-  categoriaSelecionada = "";
+  categoriaSelecionada = '';
 
   constructor(private produtosService: ProdutosService) {}
 
@@ -19,6 +20,7 @@ export class CardapioComponent implements OnInit {
     this.produtosService.listarProdutos().subscribe({
       next: (dados) => {
         this.produtos = dados;
+        this.produtos_filtro = dados;
         this.carregando = false;
       },
       error: (erro) => {
@@ -30,6 +32,10 @@ export class CardapioComponent implements OnInit {
   }
 
   clicouBotaoCategoria(categoria: string) {
-    this.categoriaSelecionada = categoria
-  }  
+    if (this.categoriaSelecionada === categoria) {
+      this.categoriaSelecionada = '';
+    } else {
+      this.categoriaSelecionada = categoria;
+    }
+  }
 }

@@ -23,7 +23,7 @@
         <p *ngIf="erro"> {{ erro }} </p>
         
         <div class="cards" *ngIf="!carregando && !erro">
-            <mat-card class="card" *ngFor="let produto of produtos">
+            <mat-card class="card" *ngFor="let produto of produtos_filtro">
                 <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
                 <mat-card-content>
                     <mat-card-title class="titulo-produto">{{produto.nome}}</mat-card-title>
