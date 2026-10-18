@@ -10,11 +10,11 @@
     <div class="menu">
         <app-seletor-unidade></app-seletor-unidade>
 
-        <button mat-raised-button>Tapioca</button>
-        <button mat-raised-button>Café</button>
-        <button mat-raised-button>Bolos e Tortas</button>
-        <button mat-raised-button>Bebidas</button>
-        <button mat-raised-button>Pães</button>
+        <button [color]="categoriaSelecionada === 'tapioca' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('tapioca')">Tapioca</button>
+        <button [color]="categoriaSelecionada === 'cafe' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('cafe')">Café</button>
+        <button [color]="categoriaSelecionada === 'bolos-e-tortas' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('bolos-e-tortas')">Bolos e Tortas</button>
+        <button [color]="categoriaSelecionada === 'bebidas' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('bebidas')">Bebidas</button>
+        <button [color]="categoriaSelecionada === 'paes' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('paes')">Pães</button>
     </div>
 
     <div class="conteudo-cardapio">
