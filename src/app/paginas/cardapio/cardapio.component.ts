@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ProdutosService } from '../../services/produtos.service';
+import { Produto } from 'src/app/models/produto';
+import { CarrinhoService } from 'src/app/services/carrinho.service';
 
 @Component({
   selector: 'app-cardapio',
@@ -7,14 +9,17 @@ import { ProdutosService } from '../../services/produtos.service';
   styleUrls: ['./cardapio.component.css'],
 })
 export class CardapioComponent implements OnInit {
-  produtos: any[] = [];
-  produtos_filtro: any[] = [];
+  produtos: Produto[] = [];
+  produtos_filtro: Produto[] = [];
 
   carregando = true;
   erro = '';
   categoriaSelecionada = '';
 
-  constructor(private produtosService: ProdutosService) {}
+  constructor(
+    private produtosService: ProdutosService,
+    private carrinhoService: CarrinhoService,
+  ) {}
 
   ngOnInit(): void {
     this.produtosService.listarProdutos().subscribe({
@@ -40,10 +45,34 @@ export class CardapioComponent implements OnInit {
       this.categoriaSelecionada = categoria;
     }
 
-    this.produtos_filtro = this.produtos.filter(function(produto){
+    this.produtos_filtro = this.produtos.filter(function (produto) {
       return produto.categoria === categoria;
-    })
+    });
   }
 
+  clicouBotaoAdicionar(
+    id: number,
+    categoria: string,
+    link_imagem: string,
+    nome: string,
+    preco: number,
+  ) {
+    this.carrinhoService.carrinho.push({
+      id: id,
+      nome: nome,
+      preco: preco,
+      categoria: categoria,
+      link_imagem: link_imagem,
+    });
+  }
 
+  clicouBotaoRemover() {}
+
+  mostrarQuantidadeProduto(id: number) {
+    const quantidade = this.carrinhoService.carrinho.filter(
+      produto => produto.id === id
+    ).length;
+
+    return quantidade;
+  }
 }

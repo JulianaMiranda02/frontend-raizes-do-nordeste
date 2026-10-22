@@ -1,4 +1,4 @@
-import { MenuService } from './../../menu.service';
+import { MenuService } from '../../services/menu.service';
 import { Component } from '@angular/core';
 
 @Component({

@@ -10,18 +10,23 @@
     <div class="menu">
         <app-seletor-unidade></app-seletor-unidade>
 
-        <button [color]="categoriaSelecionada === 'Tapioca' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('Tapioca')">Tapioca</button>
-        <button [color]="categoriaSelecionada === 'Café' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('Café')">Café</button>
-        <button [color]="categoriaSelecionada === 'Bolos e Tortas' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('Bolos e Tortas')">Bolos e Tortas</button>
-        <button [color]="categoriaSelecionada === 'Bebidas' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('Bebidas')">Bebidas</button>
-        <button [color]="categoriaSelecionada === 'Pães' ? 'primary' : undefined" mat-raised-button (click)="clicouBotaoCategoria('Pães')">Pães</button>
+        <button [color]="categoriaSelecionada === 'Tapioca' ? 'primary' : undefined" mat-raised-button
+            (click)="clicouBotaoCategoria('Tapioca')">Tapioca</button>
+        <button [color]="categoriaSelecionada === 'Café' ? 'primary' : undefined" mat-raised-button
+            (click)="clicouBotaoCategoria('Café')">Café</button>
+        <button [color]="categoriaSelecionada === 'Bolos e Tortas' ? 'primary' : undefined" mat-raised-button
+            (click)="clicouBotaoCategoria('Bolos e Tortas')">Bolos e Tortas</button>
+        <button [color]="categoriaSelecionada === 'Bebidas' ? 'primary' : undefined" mat-raised-button
+            (click)="clicouBotaoCategoria('Bebidas')">Bebidas</button>
+        <button [color]="categoriaSelecionada === 'Pães' ? 'primary' : undefined" mat-raised-button
+            (click)="clicouBotaoCategoria('Pães')">Pães</button>
     </div>
 
     <div class="conteudo-cardapio">
         <h1>Cardápio</h1>
         <p *ngIf="carregando">Carregando produtos...</p>
         <p *ngIf="erro"> {{ erro }} </p>
-        
+
         <div class="cards" *ngIf="!carregando && !erro">
             <mat-card class="card" *ngFor="let produto of produtos_filtro">
                 <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
@@ -36,13 +41,14 @@
                 <mat-card-actions>
                     <div class="quantidade">
                         <span>Qtd:</span>
-                        <button mat-icon-button type="button">
+                        <button mat-icon-button type="button" (click)="clicouBotaoRemover()">
                             <mat-icon>remove</mat-icon>
                         </button>
                         <span class="valor">
-                            1
+                            {{mostrarQuantidadeProduto(produto.id)}}
                         </span>
-                        <button mat-icon-button type="button">
+                        <button mat-icon-button type="button"
+                            (click)="clicouBotaoAdicionar(produto.id,  produto.categoria,  produto.link_imagem,  produto.nome,   produto.preco)">
                             <mat-icon>add</mat-icon>
                         </button>
                     </div>
