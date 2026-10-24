@@ -66,7 +66,15 @@ export class CardapioComponent implements OnInit {
     });
   }
 
-  clicouBotaoRemover() {}
+  clicouBotaoRemover(id:number) {
+
+    const indice = this.carrinhoService.carrinho.findIndex(produto => produto.id === id);
+
+    if (indice !== -1){
+      this.carrinhoService.carrinho.splice(indice, 1);
+    }
+
+  }
 
   mostrarQuantidadeProduto(id: number) {
     const quantidade = this.carrinhoService.carrinho.filter(
