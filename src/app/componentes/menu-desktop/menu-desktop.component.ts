@@ -6,5 +6,13 @@ import { Component } from '@angular/core';
   templateUrl: './menu-desktop.component.html',
   styleUrls: ['./menu-desktop.component.css'],
 })
+
+// Classe responsável pelo comportamento do menu desktop.
 export class MenuDesktopComponent {
+  constructor(private carrinhoService: CarrinhoService) {}
+
+  // Retorna a quantidade de produtos armazenados no carrinho.
+  mostrarQuantidadeItens(): number {
+    return this.carrinhoService.carrinho.length; // O length retorna o número de elementos existentes no array carrinho.
+  }
 }
