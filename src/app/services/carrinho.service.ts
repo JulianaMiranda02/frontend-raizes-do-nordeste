@@ -11,5 +11,10 @@ export class CarrinhoService {
 
   carrinho: Produto[] = [];
 
+   // Limpa todos os produtos do carrinho
+  limparCarrinho(): void {
+    this.carrinho = [];
+  }
+
   
 }

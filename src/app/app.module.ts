@@ -18,6 +18,9 @@ import { SeletorUnidadeComponent } from './componentes/seletor-unidade/seletor-u
 import { MenuMobileComponent } from './componentes/menu-mobile/menu-mobile.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { HttpClientModule } from '@angular/common/http';
+import {MatBadgeModule} from '@angular/material/badge';
+import { CarrinhoComponent } from './paginas/carrinho/carrinho.component';
+import { MatDividerModule } from '@angular/material/divider';
 
 @NgModule({
   declarations: [
@@ -28,6 +31,7 @@ import { HttpClientModule } from '@angular/common/http';
     CardapioComponent,
     SeletorUnidadeComponent,
     MenuMobileComponent,
+    CarrinhoComponent,
   ],
   imports: [
     BrowserModule,
@@ -43,6 +47,8 @@ import { HttpClientModule } from '@angular/common/http';
     MatCardModule,
     MatSelectModule,
     MatSidenavModule,
+    MatBadgeModule,
+    MatDividerModule
   ],
   providers: [],
   bootstrap: [AppComponent],

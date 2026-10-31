@@ -1,0 +1,97 @@
+<div class="menu-mobile">
+    <app-menu-mobile></app-menu-mobile>
+</div>
+
+<div class="menu-desktop">
+    <app-menu-desktop></app-menu-desktop>
+</div>
+
+<div class="container">
+
+    <div class="conteudo-cardapio">
+        <h1>Carrinho</h1>
+
+        <!-- Mensagem quando não existem produtos -->
+        <p *ngIf="produtosCarrinho.length === 0">
+            Seu carrinho está vazio.
+        </p>
+
+        <!-- Lista de produtos adicionados ao carrinho -->
+        <div class="lista-carrinho" *ngIf="produtosCarrinho.length > 0">
+
+            <div class="produto-linha" *ngFor="let produto of produtosCarrinho">
+
+                <!-- Imagem -->
+                <img class="imagem-produto" [src]="produto.link_imagem" [alt]="produto.nome">
+
+                <!-- Informações do produto -->
+                <div class="informacoes-produto">
+                    <strong>{{ produto.nome }}</strong>
+
+                    <span>{{ produto.categoria }}</span>
+
+                    <span class="preco-mobile">
+                        R$ {{ produto.preco }}
+                    </span>
+                </div>
+
+                <!-- Preço (visível no desktop) -->
+                <span class="preco-desktop">
+                    R$ {{ produto.preco }}
+                </span>
+
+                <!-- Controle de quantidade -->
+                <div class="quantidade">
+
+                    <button mat-icon-button type="button" (click)="clicouBotaoRemover(produto.id)">
+                        <mat-icon>remove</mat-icon>
+                    </button>
+
+                    <span class="valor">
+                        {{ mostrarQuantidadeProduto(produto.id) }}
+                    </span>
+
+                    <button mat-icon-button type="button" (click)="clicouBotaoAdicionar(
+                    produto.id,
+                    produto.categoria,
+                    produto.link_imagem,
+                    produto.nome,
+                    produto.preco
+                )">
+                        <mat-icon>add</mat-icon>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Separador dos produtos -->
+            <mat-divider></mat-divider>
+
+        </div>
+
+        <!-- Resumo do carrinho -->
+        <div class="resumo-carrinho" *ngIf="produtosCarrinho.length > 0">
+
+            <div class="linha-resumo">
+                <span>Qtd de produtos:</span>
+
+                <strong>{{ calcularQuantidadeTotal() }}</strong>
+            </div>
+
+            <div class="linha-resumo total">
+                <strong>Total:</strong>
+
+                <strong>
+                    R$ {{ calcularTotal() | number:'1.2-2' }}
+                </strong>
+            </div>
+
+        </div>
+        <div class="acoes-carrinho">
+            <button (click)="limparCarrinho()" mat-icon-button color="primary">
+                <mat-icon>delete</mat-icon>
+            </button>
+            <button mat-raised-button color="primary" class="botao-continuar">Continuar</button>
+        </div>
+    </div>

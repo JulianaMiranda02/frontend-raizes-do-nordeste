@@ -1,5 +1,7 @@
 import { CarrinhoService } from './../../services/carrinho.service';
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-menu-desktop',
@@ -9,7 +11,12 @@ import { Component } from '@angular/core';
 
 // Classe responsável pelo comportamento do menu desktop.
 export class MenuDesktopComponent {
-  constructor(private carrinhoService: CarrinhoService) {}
+  constructor(private carrinhoService: CarrinhoService, private router: Router) {}
+
+  // Verifica se a rota atual é a página do carrinho
+  get estaNoCarrinho(): boolean {
+  return this.router.url === '/carrinho';
+}
 
   // Retorna a quantidade de produtos armazenados no carrinho.
   mostrarQuantidadeItens(): number {

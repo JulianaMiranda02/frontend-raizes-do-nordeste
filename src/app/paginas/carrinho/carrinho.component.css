@@ -1,0 +1,195 @@
+/* =========================
+   MOBILE FIRST
+   Estilo padrão para celular
+========================= */
+.container {
+  padding: 15px;
+}
+
+.conteudo-cardapio {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+
+.acoes-carrinho {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+}
+
+.botao-continuar {
+  width: 100%;
+}
+
+/* =========================
+   CARRINHO - MOBILE
+========================= */
+
+.lista-carrinho {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.produto-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #ddd;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Imagem */
+.imagem-produto {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Informações */
+.informacoes-produto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.informacoes-produto strong {
+  font-weight: 500;
+}
+
+/* Preço */
+.preco-mobile {
+  font-weight: 500;
+}
+
+.preco-desktop {
+  display: none;
+}
+
+/* Quantidade arredondada */
+.quantidade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.quantidade .valor {
+  min-width: 40px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background-color: white;
+}
+
+.quantidade button {
+  color: #222;
+}
+
+/* Resumo do carrinho */
+.resumo-carrinho {
+  display: flex;
+  flex-direction: column;
+  margin: 12px 4px;
+}
+
+.linha-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.linha-resumo.total {
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* =========================
+   DESKTOP
+   A partir de 768px
+========================= */
+
+@media (min-width: 768px) {
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+
+  /* Produtos */
+  .produto-linha {
+    gap: 20px;
+    padding: 12px;
+  }
+
+  .imagem-produto {
+    width: 65px;
+    height: 65px;
+  }
+
+  .informacoes-produto {
+    font-size: 14px;
+  }
+
+  /* Preço */
+  .preco-mobile {
+    display: none;
+  }
+
+  .preco-desktop {
+    display: block;
+    width: 110px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* Quantidade */
+  .quantidade {
+    width: 120px;
+    gap: 4px;
+  }
+
+  .quantidade .valor {
+    min-width: 50px;
+    height: 38px;
+  }
+
+  /* Resumo */
+  .resumo-carrinho {
+    margin: 12px;
+  }
+
+  .container {
+    padding: 40px;
+  }
+
+  .botao-continuar {
+    width: unset;
+  }
+}
