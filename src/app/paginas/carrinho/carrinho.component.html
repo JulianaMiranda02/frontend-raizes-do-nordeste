@@ -7,7 +7,6 @@
 </div>
 
 <div class="container">
-
     <div class="conteudo-cardapio">
         <h1>Carrinho</h1>
 
@@ -88,10 +87,13 @@
             </div>
 
         </div>
+        <!-- Botões -->
         <div class="acoes-carrinho">
             <button (click)="limparCarrinho()" mat-icon-button color="primary">
                 <mat-icon>delete</mat-icon>
             </button>
-            <button mat-raised-button color="primary" class="botao-continuar">Continuar</button>
+            <button mat-raised-button color="primary" class="botao-continuar"
+                (click)="continuarPedido()">Continuar</button>
         </div>
     </div>
+</div>

@@ -1,0 +1,73 @@
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+
+/* Configuração geral */
+.container {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Conteúdo dos cards */
+.conteudo mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.conteudo mat-icon {
+  font-size: 42px;
+  width: 42px;
+  height: 42px;
+}
+
+.conteudo p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Botão */
+.btn-continuar {
+  margin-top: 15px;
+  width: 100%;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .container {
+    padding: 40px;
+  }
+
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+
+  mat-card {
+    padding: 15px;
+  }
+
+  .conteudo p {
+    font-size: 16px;
+  }
+
+  .btn-continuar {
+    width: unset;
+  }
+  .acoes-entrega {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}

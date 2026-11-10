@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Produto } from 'src/app/models/produto';
 import { CarrinhoService } from 'src/app/services/carrinho.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-carrinho',
@@ -10,7 +12,11 @@ import { CarrinhoService } from 'src/app/services/carrinho.service';
 export class CarrinhoComponent implements OnInit {
   produtosCarrinho: Produto[] = [];
 
-  constructor(private carrinhoService: CarrinhoService) {}
+  constructor(
+    private carrinhoService: CarrinhoService,
+    private snackBar: MatSnackBar,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     // Busca os produtos adicionados ao carrinho
@@ -81,5 +87,24 @@ export class CarrinhoComponent implements OnInit {
   limparCarrinho(): void {
     this.carrinhoService.limparCarrinho();
     this.atualizarCarrinho();
+  }
+
+  // Continua o pedido
+  continuarPedido(): void {
+    if (this.carrinhoService.carrinho.length === 0) {
+      this.snackBar.open(
+        'Adicione pelo menos um produto ao carrinho!',
+        'FECHAR',
+        {
+          duration: 3500,
+          horizontalPosition: 'center',
+          verticalPosition: 'bottom',
+        },
+      );
+
+      return;
+    }
+
+    this.router.navigate(['/selecao-entrega']);
   }
 }

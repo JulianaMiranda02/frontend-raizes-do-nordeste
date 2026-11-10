@@ -1,0 +1,44 @@
+<div class="menu-mobile">
+    <app-menu-mobile></app-menu-mobile>
+</div>
+
+<div class="menu-desktop">
+    <app-menu-desktop></app-menu-desktop>
+</div>
+
+
+<div class="container">
+    <h1>Como deseja receber seu pedido?</h1>
+    <p>Escolha a opção abaixo:</p>
+
+    <mat-card>
+        <mat-card-header>
+            <mat-radio-button value="1">Entrega</mat-radio-button>
+        </mat-card-header>
+        <div class="conteudo">
+            <mat-card-content>
+                <mat-icon>moped_package</mat-icon>
+                <p>Receba no seu endereço
+                    cadastrado</p>
+            </mat-card-content>
+        </div>
+    </mat-card>
+
+    <mat-card>
+        <mat-card-header>
+            <mat-radio-button value="2">Retirar na loja
+                (Pick -up) para viagem</mat-radio-button>
+        </mat-card-header>
+        <div class="conteudo">
+            <mat-card-content>
+                <mat-icon>store</mat-icon>
+                <p>Retirada rápida na unidade selecionada</p>
+            </mat-card-content>
+        </div>
+    </mat-card>
+
+
+    <div class="acoes-entrega">
+        <button mat-raised-button color="primary" class="btn-continuar">Continuar</button>
+    </div>
+</div>
