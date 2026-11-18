@@ -1,0 +1,94 @@
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+
+/* Configuração geral */
+.container {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Conteúdo dos cards */
+.conteudo mat-card-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.conteudo p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Botão */
+.btn-continuar {
+  margin-top: 15px;
+  width: 100%;
+}
+.campo-cupom {
+  width: 100%;
+}
+
+.campo-cupom input {
+  font-size: 16px;
+}
+
+.linha-resumo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.total {
+  font-weight: bold;
+}
+
+.subtitulo {
+  font-size: 16px;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .container {
+    padding: 40px;
+  }
+
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+
+  mat-card {
+    padding: 15px;
+  }
+
+  .conteudo p {
+    font-size: 16px;
+  }
+
+  .btn-continuar {
+    width: unset;
+  }
+
+  .acoes-selecionar-pagamento {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .campo-cupom {
+    width: 250px;
+  }
+}

@@ -5,6 +5,8 @@ import { CadastroComponent } from './paginas/cadastro/cadastro.component';
 import { CardapioComponent } from './paginas/cardapio/cardapio.component';
 import { CarrinhoComponent } from './paginas/carrinho/carrinho.component';
 import { SelecaoEntregaComponent } from './paginas/selecao-entrega/selecao-entrega.component';
+import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.component';
+import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -12,6 +14,8 @@ const routes: Routes = [
   { path: 'cardapio', component: CardapioComponent },
   { path: 'carrinho', component: CarrinhoComponent },
   { path: 'selecao-entrega', component: SelecaoEntregaComponent },
+  { path: 'dados-entrega', component: DadosEntregaComponent },
+  { path: 'selecionar-pagamento', component: SelecionarPagamentoComponent },
 ];
 
 @NgModule({

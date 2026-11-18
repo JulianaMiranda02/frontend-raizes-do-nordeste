@@ -28,4 +28,15 @@ export class MenuMobileComponent {
   mostrarQuantidadeItens(): number {
     return this.carrinhoService.carrinho.length; // O length retorna o número de elementos existentes no array carrinho.
   }
+
+  // Verifica se o usuário está nas rotas de dados de entrega ou seleção de entrega ou selecionar pagamento.
+  // Se estiver em uma dessas rotas, retorna true e esconde o ícone do carrinho.
+  // Caso contrário, retorna false e mantém o ícone visível.
+  get esconderCarrinho(): boolean {
+    return (
+      this.router.url === '/dados-entrega' ||
+      this.router.url === '/selecao-entrega' ||
+      this.router.url === '/selecionar-pagamento'
+    );
+  }
 }

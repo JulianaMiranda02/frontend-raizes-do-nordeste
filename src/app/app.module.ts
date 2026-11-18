@@ -24,6 +24,9 @@ import { MatDividerModule } from '@angular/material/divider';
 import { SelecaoEntregaComponent } from './paginas/selecao-entrega/selecao-entrega.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatRadioModule } from '@angular/material/radio';
+import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.component';
+import { FormsModule } from '@angular/forms';
+import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
 
 @NgModule({
   declarations: [
@@ -36,12 +39,15 @@ import { MatRadioModule } from '@angular/material/radio';
     MenuMobileComponent,
     CarrinhoComponent,
     SelecaoEntregaComponent,
+    DadosEntregaComponent,
+    SelecionarPagamentoComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     HttpClientModule,
+    FormsModule,
 
     // Componentes do Material
     MatInputModule,

@@ -1,0 +1,91 @@
+<div class="menu-mobile">
+    <app-menu-mobile></app-menu-mobile>
+</div>
+
+<div class="menu-desktop">
+    <app-menu-desktop></app-menu-desktop>
+</div>
+
+
+<div class="container">
+    <h1>Dados de Entrega</h1>
+
+    <!-- Rua -->
+    <mat-form-field appearance="fill">
+        <mat-label>Rua</mat-label>
+        <input matInput [(ngModel)]="logradouro">
+    </mat-form-field>
+
+    <!-- Número -->
+    <mat-form-field appearance="fill">
+        <mat-label>Número</mat-label>
+        <input matInput [(ngModel)]="numero">
+    </mat-form-field>
+
+    <!-- Bairro -->
+    <mat-form-field appearance="fill">
+        <mat-label>Bairro</mat-label>
+        <input matInput [(ngModel)]="bairro">
+    </mat-form-field>
+
+    <!-- Cidade -->
+    <mat-form-field appearance="fill">
+        <mat-label>Cidade</mat-label>
+        <input matInput [(ngModel)]="cidade">
+    </mat-form-field>
+
+    <!-- Estado -->
+    <mat-form-field appearance="fill">
+        <mat-label>Estado</mat-label>
+
+        <mat-select [(ngModel)]="estado">
+
+            <mat-option value="AC">Acre</mat-option>
+            <mat-option value="AL">Alagoas</mat-option>
+            <mat-option value="AP">Amapá</mat-option>
+            <mat-option value="AM">Amazonas</mat-option>
+            <mat-option value="BA">Bahia</mat-option>
+            <mat-option value="CE">Ceará</mat-option>
+            <mat-option value="DF">Distrito Federal</mat-option>
+            <mat-option value="ES">Espírito Santo</mat-option>
+            <mat-option value="GO">Goiás</mat-option>
+            <mat-option value="MA">Maranhão</mat-option>
+            <mat-option value="MT">Mato Grosso</mat-option>
+            <mat-option value="MS">Mato Grosso do Sul</mat-option>
+            <mat-option value="MG">Minas Gerais</mat-option>
+            <mat-option value="PA">Pará</mat-option>
+            <mat-option value="PB">Paraíba</mat-option>
+            <mat-option value="PR">Paraná</mat-option>
+            <mat-option value="PE">Pernambuco</mat-option>
+            <mat-option value="PI">Piauí</mat-option>
+            <mat-option value="RJ">Rio de Janeiro</mat-option>
+            <mat-option value="RN">Rio Grande do Norte</mat-option>
+            <mat-option value="RS">Rio Grande do Sul</mat-option>
+            <mat-option value="RO">Rondônia</mat-option>
+            <mat-option value="RR">Roraima</mat-option>
+            <mat-option value="SC">Santa Catarina</mat-option>
+            <mat-option value="SP">São Paulo</mat-option>
+            <mat-option value="SE">Sergipe</mat-option>
+            <mat-option value="TO">Tocantins</mat-option>
+
+        </mat-select>
+    </mat-form-field>
+
+    <!-- CEP -->
+    <mat-form-field appearance="fill">
+        <mat-label>CEP</mat-label>
+        <input matInput placeholder="00000-000" maxlength="9" [(ngModel)]="cep" (blur)="consultarCep()">
+    </mat-form-field>
+
+    <!-- Telefone -->
+    <mat-form-field appearance="fill">
+        <mat-label>Telefone</mat-label>
+
+        <input matInput type="tel" placeholder="(00) 00000-0000" maxlength="15" [(ngModel)]="telefone"
+            (input)="formatarTelefone()">
+    </mat-form-field>
+
+    <div class="acoes-entrega">
+        <button mat-raised-button color="primary" class="btn-continuar" (click)="continuar()">Continuar</button>
+    </div>
+</div>

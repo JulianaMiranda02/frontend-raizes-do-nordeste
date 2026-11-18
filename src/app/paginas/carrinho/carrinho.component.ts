@@ -51,6 +51,7 @@ export class CarrinhoComponent implements OnInit {
       preco: preco,
       categoria: categoria,
       link_imagem: link_imagem,
+      quantidade: 1
     });
 
     // Atualiza a lista exibida

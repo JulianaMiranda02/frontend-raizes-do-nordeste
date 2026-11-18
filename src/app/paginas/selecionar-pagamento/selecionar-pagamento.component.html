@@ -1,0 +1,75 @@
+<div class="menu-mobile">
+    <app-menu-mobile></app-menu-mobile>
+</div>
+
+<div class="menu-desktop">
+    <app-menu-desktop></app-menu-desktop>
+</div>
+
+<div class="container">
+    <h1>Como deseja Pagar?</h1>
+
+    <!-- Resumo da compra -->
+    <div>
+        <p class="subtitulo">Resumo da compra:</p>
+
+        <div class="linha-resumo">
+            <span>{{ carrinhoService.quantidadeItens }} X Produtos</span>
+
+            <span>
+                {{ carrinhoService.subtotal | currency:'BRL' }}
+            </span>
+        </div>
+
+        <div class="linha-resumo">
+            <span>Frete</span>
+
+            <span>
+                {{ carrinhoService.frete | currency:'BRL' }}
+            </span>
+        </div>
+
+        <div class="linha-resumo total">
+            <span>Total</span>
+
+            <span>
+                {{carrinhoService.total | currency:'BRL' }}
+            </span>
+        </div>
+
+        <mat-form-field appearance="fill"  class="campo-cupom">
+            <mat-label>Código do cupom</mat-label>
+            <input matInput type="text" [(ngModel)]="codigoCupom">
+        </mat-form-field>
+    </div>
+
+    <!-- Opção 1: Pagar pelo App -->
+    <p class="subtitulo">Escolha a opção abaixo:</p>
+    <mat-card>
+        <mat-card-header>
+            <mat-radio-button value="1">Pagar pelo App</mat-radio-button>
+        </mat-card-header>
+        <div class="conteudo">
+            <mat-card-content>
+                <p>Faça o pagamento de forma facilitada</p>
+            </mat-card-content>
+        </div>
+    </mat-card>
+
+    <!-- Opção 2: Pagar ao receber ou retirar -->
+    <mat-card>
+        <mat-card-header>
+            <mat-radio-button value="2">Pagar ao Receber/Retirar</mat-radio-button>
+        </mat-card-header>
+        <div class="conteudo">
+            <mat-card-content>
+                <p>Pague ao receber/retirar</p>
+            </mat-card-content>
+        </div>
+    </mat-card>
+
+    <div class="acoes-selecionar-pagamento">
+        <button mat-raised-button color="primary" class="btn-continuar">Continuar</button>
+    </div>
+
+</div>

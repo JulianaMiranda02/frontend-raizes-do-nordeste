@@ -1,0 +1,46 @@
+/* Configuração geral */
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  width: 100%;
+}
+
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+
+/* Botão */
+.btn-continuar {
+  margin-top: 15px;
+  width: 100%;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .container {
+    padding: 40px;
+  }
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+
+  .btn-continuar {
+    width: unset;
+  }
+
+  .acoes-entrega {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}

@@ -63,7 +63,11 @@ export class CardapioComponent implements OnInit {
       preco: preco,
       categoria: categoria,
       link_imagem: link_imagem,
+      quantidade: 1
     });
+
+//  TESTE PARA VER APARECE NO CARRINHO
+  console.log('Produtos no carrinho:', this.carrinhoService.carrinho);
   }
 
   clicouBotaoRemover(id:number) {

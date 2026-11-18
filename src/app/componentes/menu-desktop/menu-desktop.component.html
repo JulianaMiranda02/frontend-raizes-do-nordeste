@@ -9,7 +9,7 @@
         <a routerLink="/pedidos">Meus pedidos</a>
         <a routerLink="/fidelidade">Fidelidade</a>
         <a routerLink="/conta">Conta</a>
-        <a *ngIf="!estaNoCarrinho" routerLink="/carrinho">
+        <a *ngIf="!estaNoCarrinho && !esconderCarrinho" routerLink="/carrinho">
             <mat-icon matBadge="{{mostrarQuantidadeItens()}}">
                 shopping_cart
             </mat-icon>
