@@ -10,8 +10,22 @@ export class CarrinhoService {
   // Lista de produtos do carrinho
   carrinho: Produto[] = [];
 
+  // Tipo de recebimento escolhido
+  tipoEntrega: string = '';
+
   // Valor do frete
   frete: number = 0;
+
+  // Define o tipo de recebimento e atualiza o frete
+  definirEntrega(tipo: string): void {
+    this.tipoEntrega = tipo;
+
+    if (tipo === 'entrega') {
+      this.frete = 10;
+    } else {
+      this.frete = 0;
+    }
+  }
 
   // Atualiza o valor do frete
   atualizarFrete(valor: number): void {
@@ -43,5 +57,6 @@ export class CarrinhoService {
   limparCarrinho(): void {
     this.carrinho = [];
     this.frete = 0;
+    this.tipoEntrega = '';
   }
 }
