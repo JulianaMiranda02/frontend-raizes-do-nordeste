@@ -35,6 +35,7 @@
 }
 .campo-cupom {
   width: 100%;
+  margin-top: 15px;
 }
 
 .campo-cupom input {
@@ -46,6 +47,8 @@
   justify-content: space-between;
   margin-bottom: 8px;
   font-size: 14px;
+  border-bottom: thin solid;
+  
 }
 
 .total {
