@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-dados-entrega',
@@ -15,7 +16,11 @@ export class DadosEntregaComponent {
   cidade = '';
   estado = '';
 
-  constructor(private http: HttpClient,private router: Router ) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private snackBar: MatSnackBar,
+  ) {}
 
   consultarCep() {
     // Remove caracteres que não são números
@@ -59,18 +64,31 @@ export class DadosEntregaComponent {
     if (numero.length <= 10) {
       // Formato telefone fixo
       numero = numero.replace(/^(\d{2})(\d)/, '($1) $2');
-
       numero = numero.replace(/(\d{4})(\d)/, '$1-$2');
     } else {
       // Formato celular
       numero = numero.replace(/^(\d{2})(\d)/, '($1) $2');
-
       numero = numero.replace(/(\d{5})(\d)/, '$1-$2');
     }
 
     this.telefone = numero;
   }
+
+  // Verifica se todos os campos foram preenchidos
+  get formularioValido(): boolean {
+    return (
+      this.cep.trim().length > 0 &&
+      this.logradouro.trim().length > 0 &&
+      this.numero.trim().length > 0 &&
+      this.bairro.trim().length > 0 &&
+      this.cidade.trim().length > 0 &&
+      this.estado.trim().length > 0 &&
+      this.telefone.replace(/\D/g, '').length >= 10
+    );
+  }
   continuar() {
-  this.router.navigate(['/selecionar-pagamento']);
-}
+  
+      this.router.navigate(['/selecionar-pagamento']);
+
+  }
 }

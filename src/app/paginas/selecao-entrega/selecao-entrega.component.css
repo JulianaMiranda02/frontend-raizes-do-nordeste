@@ -13,7 +13,6 @@
   display: flex;
   flex-direction: column;
   gap: 15px;
-  width: 100%;
 }
 
 /* Conteúdo dos cards */
@@ -38,6 +37,12 @@
 .btn-continuar {
   margin-top: 15px;
   width: 100%;
+}
+
+.opcoes-entrega{
+  display: flex;
+  flex-direction: column;
+  gap:15px;
 }
 
 /* Desktop */

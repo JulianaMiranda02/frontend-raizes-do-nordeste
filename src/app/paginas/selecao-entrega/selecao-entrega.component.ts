@@ -1,6 +1,7 @@
 import { CarrinhoService } from 'src/app/services/carrinho.service';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -12,12 +13,21 @@ export class SelecaoEntregaComponent {
 
   tipoEntrega: string = '';
 
-  constructor(private router: Router, private carrinhoService: CarrinhoService) {}
+  constructor(private router: Router, private carrinhoService: CarrinhoService,  private snackBar: MatSnackBar,) {}
 
   continuar() {
 
     if (this.tipoEntrega === '') {
-      alert('Escolha uma opção!');
+    this.snackBar.open(
+        'Selecione uma opção para continuar!',
+        'FECHAR',
+        {
+          duration: 3500,
+          horizontalPosition: 'center',
+          verticalPosition: 'bottom',
+        },
+      );
+
       return;
   }
 

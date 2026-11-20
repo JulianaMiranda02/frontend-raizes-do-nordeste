@@ -27,6 +27,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.component';
 import { FormsModule } from '@angular/forms';
 import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
+import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
 
 @NgModule({
   declarations: [
@@ -41,6 +42,7 @@ import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/sel
     SelecaoEntregaComponent,
     DadosEntregaComponent,
     SelecionarPagamentoComponent,
+    AcompanharPedidoComponent,
   ],
   imports: [
     BrowserModule,

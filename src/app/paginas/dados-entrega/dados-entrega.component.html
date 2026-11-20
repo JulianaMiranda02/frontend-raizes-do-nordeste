@@ -86,6 +86,6 @@
     </mat-form-field>
 
     <div class="acoes-entrega">
-        <button mat-raised-button color="primary" class="btn-continuar" (click)="continuar()">Continuar</button>
+        <button mat-raised-button color="primary" class="btn-continuar" [disabled]="!formularioValido" (click)="continuar()">Continuar</button>
     </div>
 </div>
