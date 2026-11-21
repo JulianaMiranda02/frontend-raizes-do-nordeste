@@ -59,4 +59,6 @@ export class CarrinhoService {
     this.frete = 0;
     this.tipoEntrega = '';
   }
+
+  unidadeSelecionada: string = '';
 }
