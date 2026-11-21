@@ -29,6 +29,7 @@ import { FormsModule } from '@angular/forms';
 import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
 import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
 
+
 @NgModule({
   declarations: [
     AppComponent,

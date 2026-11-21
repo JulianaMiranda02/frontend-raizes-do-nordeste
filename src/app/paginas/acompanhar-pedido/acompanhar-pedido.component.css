@@ -1,0 +1,126 @@
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+
+.linha-pedido {
+  border-top: 2px solid #ddd;
+  border-bottom: 2px solid #ddd;
+  font-size: 16px;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.linha-ultima{
+  border-bottom: 2px solid #ddd;
+}
+/* Configuração geral */
+.container {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.etapa {
+  display: flex;
+  gap: 15px;
+  min-height: 55px;
+  position: relative;
+}
+
+/* Desenha a linha somente nas etapas anteriores à última */
+.etapa:not(.ultima)::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 13px;
+  height: 42px;
+  border-left: 1px solid #bdbdbd;
+}
+
+/* Bolinhas */
+.marcador {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #999;
+  border-radius: 50%;
+  background: white;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* Etapa atual */
+.marcador.ativo {
+  background: #666;
+  border-color: #666;
+}
+
+/* Textos */
+.informacao {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.informacao span {
+  font-size: 15px;
+  color: #444;
+}
+
+.informacao small {
+  font-size: 11px;
+  color: #777;
+}
+
+.mensagem-de-pontos{
+  font-weight: bold;
+}
+
+mat-icon{
+  color: #FFDC4A;
+  font-size: 50px;
+  width: 50px;
+  height: 50px;
+}
+
+.conteudo-mensagem{
+  text-align: center;
+  margin-top: 15px;
+}
+/* Botão */
+.btn-pontos {
+  margin-top: 15px;
+  width: 100%;
+}
+
+
+/* Desktop */
+@media (min-width: 768px) {
+  .container {
+    padding: 40px;
+  }
+
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+
+  .btn-pontos {
+    width: unset;
+  }
+
+  .acoes-ver-meus-pontos {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}

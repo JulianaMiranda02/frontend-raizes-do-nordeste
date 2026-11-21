@@ -36,7 +36,8 @@ export class MenuMobileComponent {
     return (
       this.router.url === '/dados-entrega' ||
       this.router.url === '/selecao-entrega' ||
-      this.router.url === '/selecionar-pagamento'
+      this.router.url === '/selecionar-pagamento' ||
+      this.router.url === '/acompanhar-pedido'
     );
   }
 }

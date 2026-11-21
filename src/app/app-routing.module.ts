@@ -7,6 +7,7 @@ import { CarrinhoComponent } from './paginas/carrinho/carrinho.component';
 import { SelecaoEntregaComponent } from './paginas/selecao-entrega/selecao-entrega.component';
 import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.component';
 import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
+import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'selecao-entrega', component: SelecaoEntregaComponent },
   { path: 'dados-entrega', component: DadosEntregaComponent },
   { path: 'selecionar-pagamento', component: SelecionarPagamentoComponent },
+  { path: 'acompanhar-pedido', component: AcompanharPedidoComponent },
 ];
 
 @NgModule({

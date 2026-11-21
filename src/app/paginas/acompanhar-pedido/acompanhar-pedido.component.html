@@ -1,1 +1,64 @@
-<p>acompanhar-pedido works!</p>
+<div class="menu-mobile">
+  <app-menu-mobile></app-menu-mobile>
+</div>
+
+<div class="menu-desktop">
+  <app-menu-desktop></app-menu-desktop>
+</div>
+
+<div class="container">
+
+  <h1>Acompanhar Pedido</h1>
+  <div class="linha-pedido">
+    <p>Pedido #22</p>
+    <p>Unidade: Recife - Centro</p>
+  </div>
+
+  <div class="etapa">
+    <div class="marcador ativo"></div>
+    <div class="informacao">
+      <span>Pagamento aprovado</span>
+      <small>10:50</small>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <div class="marcador"></div>
+    <div class="informacao">
+      <span>Pedido Confirmado</span>
+      <small>10:51</small>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <div class="marcador"></div>
+    <div class="informacao">
+      <span>Em preparação</span>
+      <small>11:00</small>
+    </div>
+  </div>
+
+  <div class="etapa">
+    <div class="marcador"></div>
+    <div class="informacao">
+      <span>Saiu para Entrega</span>
+      <small>11:30</small>
+    </div>
+  </div>
+
+  <div class="etapa ultima linha-ultima">
+    <div class="marcador"></div>
+    <div class="informacao">
+      <span>Entregue</span>
+      <small>11:45</small>
+    </div>
+  </div>
+  <div class="conteudo-mensagem">
+    <p class="mensagem-de-pontos">Com esse pedido você acumulou 100 pontos</p>
+    <mat-icon>star</mat-icon>
+  </div>
+  <div class="acoes-ver-meus-pontos">
+    <button mat-raised-button color="primary" class="btn-pontos">Ver meus pontos</button>
+  </div>
+
+</div>
