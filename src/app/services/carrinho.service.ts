@@ -32,6 +32,7 @@ export class CarrinhoService {
     this.frete = valor;
   }
 
+
   // Calcula o subtotal dos produtos
   get subtotal(): number {
     return this.carrinho.reduce(

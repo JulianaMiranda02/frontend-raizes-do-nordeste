@@ -10,9 +10,11 @@ export class AcompanharPedidoComponent implements OnInit {
   numeroPedido: number = Math.floor(Math.random() * 999) + 1;
   unidadeSelecionada: string = '';
 
-  constructor(private carrinhoService: CarrinhoService) {}
+  constructor(public carrinhoService: CarrinhoService) {}
 
    ngOnInit() {
     this.unidadeSelecionada = this.carrinhoService.unidadeSelecionada;
+
+    console.log('Produtos no carrinho:', this.carrinhoService.carrinho);
   }
 }

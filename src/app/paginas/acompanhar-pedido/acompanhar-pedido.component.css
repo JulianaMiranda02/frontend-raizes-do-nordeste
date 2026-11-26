@@ -7,18 +7,6 @@
   display: none;
 }
 
-.linha-pedido {
-  border-top: 2px solid #ddd;
-  border-bottom: 2px solid #ddd;
-  font-size: 16px;
-  padding: 15px;
-  text-align: center;
-  margin-bottom: 15px;
-}
-
-.linha-ultima{
-  border-bottom: 2px solid #ddd;
-}
 /* Configuração geral */
 .container {
   padding: 15px;
@@ -27,6 +15,31 @@
   width: 100%;
 }
 
+.linha-pedido {
+  border-top: 2px solid #ddd;
+  font-size: 16px;
+  padding: 15px;
+  text-align: left;
+
+}
+
+.linha-pagamento{
+  border-top: 2px solid #ddd;
+}
+/* Informações lado a lado */
+.dados-pedido{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.linha-ultima{
+  border-bottom: 2px solid #ddd;
+}
+
+
 .etapa {
   display: flex;
   gap: 15px;
@@ -34,7 +47,7 @@
   position: relative;
 }
 
-/* Desenha a linha somente nas etapas anteriores à última */
+/* Linha vertical entre as etapas */
 .etapa:not(.ultima)::before {
   content: "";
   position: absolute;
@@ -61,7 +74,7 @@
   border-color: #666;
 }
 
-/* Textos */
+/* Textos das etapas */
 .informacao {
   display: flex;
   flex-direction: column;
@@ -80,8 +93,10 @@
 
 .mensagem-de-pontos{
   font-weight: bold;
+  font-size: 15px;
 }
 
+/* Estrela */
 mat-icon{
   color: #FFDC4A;
   font-size: 50px;
@@ -98,6 +113,50 @@ mat-icon{
   margin-top: 15px;
   width: 100%;
 }
+
+/* Pedido, Unidade e Previsão */
+.pedido,
+.unidade,
+.previsao {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+/* Remover margens dos parágrafos */
+.pedido p,
+.unidade p,
+.previsao p {
+  margin: 0;
+}
+
+/* Número do pedido */
+.pedido p:nth-child(2) {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.previsao  p:nth-child(2){
+  font-weight: bold;
+}
+
+.unidade p:nth-child(2){
+  font-weight: bold;
+}
+
+.pedido {
+  flex: 1;
+}
+
+.unidade {
+  flex: 1;
+
+}
+
+.previsao {
+  flex: 1;
+}
+
 
 
 /* Desktop */
@@ -118,9 +177,22 @@ mat-icon{
     width: unset;
   }
 
+  /* Alinhamento do botão */
   .acoes-ver-meus-pontos {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+  }
+
+  .linha-pedido{
+    font-size: 18px;
+  }
+
+  .dados-pedido {
+    gap: 50px;
+  }
+
+  .pedido p:nth-child(2) {
+    font-size: 24px;
   }
 }

@@ -45,9 +45,13 @@
 
     <!-- Opção 1: Pagar pelo App -->
     <p class="subtitulo">Escolha a opção abaixo:</p>
+
+    <mat-radio-group [(ngModel)]="tipoPagar" class="grupo-pagamento">
+     
+    <!-- Opção 1 - Pagar pelo app -->
     <mat-card>
         <mat-card-header>
-            <mat-radio-button value="1">Pagar pelo App</mat-radio-button>
+            <mat-radio-button value="app">Pagar pelo App</mat-radio-button>
         </mat-card-header>
         <div class="conteudo">
             <mat-card-content>
@@ -56,10 +60,10 @@
         </div>
     </mat-card>
 
-    <!-- Opção 2: Pagar ao receber ou retirar -->
+    <!-- Opção 2 - Pagar ao receber ou retirar -->
     <mat-card>
         <mat-card-header>
-            <mat-radio-button value="2">Pagar ao Receber/Retirar</mat-radio-button>
+            <mat-radio-button value="receber">Pagar ao Receber/Retirar</mat-radio-button>
         </mat-card-header>
         <div class="conteudo">
             <mat-card-content>
@@ -68,8 +72,10 @@
         </div>
     </mat-card>
 
+    </mat-radio-group>
+
     <div class="acoes-selecionar-pagamento">
-        <button mat-raised-button color="primary" class="btn-continuar">Continuar</button>
+        <button mat-raised-button color="primary" class="btn-continuar" (click)="continuar()">Continuar</button>
     </div>
 
 </div>
