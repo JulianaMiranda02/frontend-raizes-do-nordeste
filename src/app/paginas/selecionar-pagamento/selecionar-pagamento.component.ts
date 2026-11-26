@@ -28,10 +28,14 @@ export class SelecionarPagamentoComponent {
 
       return;
     }
-
+    // arrumar a opção pagar pelo app depois
     if (this.tipoPagar === 'app') {
       this.router.navigate(['/pagar-app']);
     } else {
+      // Salva os produtos que estão no carrinho como um pedido finalizado
+      // Isso evita que os produtos desapareçam caso a página seja atualizada
+      this.carrinhoService.salvarPedido();
+      // Após salvar o pedido, navega para a página de acompanhar o pedido
       this.router.navigate(['/acompanhar-pedido']);
     }
   }

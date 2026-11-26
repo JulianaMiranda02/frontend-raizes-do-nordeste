@@ -32,7 +32,6 @@ export class CarrinhoService {
     this.frete = valor;
   }
 
-
   // Calcula o subtotal dos produtos
   get subtotal(): number {
     return this.carrinho.reduce(
@@ -62,4 +61,30 @@ export class CarrinhoService {
   }
 
   unidadeSelecionada: string = '';
+
+  // Lista que armazena os produtos do pedido finalizado
+  pedidoFinalizado: Produto[] = [];
+
+  // Método responsável por salvar os produtos do carrinho
+  salvarPedido(): void {
+    // Copia todos os produtos do carrinho para a lista de pedido finalizado
+    this.pedidoFinalizado = [...this.carrinho];
+
+    // Salva os produtos no armazenamento local do navegador (localStorage)
+    // JSON.stringify transforma a lista de produtos em texto para poder salvar
+    localStorage.setItem(
+      'pedidoFinalizado',
+      JSON.stringify(this.pedidoFinalizado),
+    );
+  }
+  // Método responsável por recuperar os produtos salvos
+  carregarPedido(): void {
+    // Busca no localStorage os produtos que foram salvos anteriormente
+    const pedidoSalvo = localStorage.getItem('pedidoFinalizado');
+
+    // Verifica se encontrou algum pedido salvo
+    if (pedidoSalvo) {
+      this.pedidoFinalizado = JSON.parse(pedidoSalvo);
+    }
+  }
 }
