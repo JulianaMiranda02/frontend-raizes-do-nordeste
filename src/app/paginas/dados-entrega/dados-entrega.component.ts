@@ -86,9 +86,31 @@ export class DadosEntregaComponent {
       this.telefone.replace(/\D/g, '').length >= 10
     );
   }
-  continuar() {
-  
-      this.router.navigate(['/selecionar-pagamento']);
 
+  // Salva os dados de entrega no navegador
+  salvarDadosEntrega(): void {
+    const dadosEntrega = {
+      cep: this.cep,
+      logradouro: this.logradouro,
+      numero: this.numero,
+      bairro: this.bairro,
+      cidade: this.cidade,
+      estado: this.estado,
+      telefone: this.telefone,
+    };
+
+    localStorage.setItem('dadosEntrega', JSON.stringify(dadosEntrega));
+  }
+
+  continuar() {
+    if (!this.formularioValido) {
+      return;
+    }
+
+    // Salva os dados antes de mudar de página
+    this.salvarDadosEntrega();
+
+    // Vai para a tela de pagamento
+    this.router.navigate(['/selecionar-pagamento']);
   }
 }
