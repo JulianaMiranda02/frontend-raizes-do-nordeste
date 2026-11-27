@@ -20,25 +20,20 @@
   font-size: 16px;
   padding: 15px;
   text-align: left;
-
 }
 
-.linha-pagamento{
-  border-top: 2px solid #ddd;
+.linha-pagamento {
+  padding-top: 20px;
 }
-/* Informações lado a lado */
-.dados-pedido{
+
+.dados-pedido {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 14px;
   margin-bottom: 20px;
 }
-
-.linha-ultima{
-  border-bottom: 2px solid #ddd;
-}
-
 
 .etapa {
   display: flex;
@@ -91,20 +86,20 @@
   color: #777;
 }
 
-.mensagem-de-pontos{
+.mensagem-de-pontos {
   font-weight: bold;
   font-size: 15px;
 }
 
 /* Estrela */
-mat-icon{
-  color: #FFDC4A;
+mat-icon {
+  color: #ffdc4a;
   font-size: 50px;
   width: 50px;
   height: 50px;
 }
 
-.conteudo-mensagem{
+.conteudo-mensagem {
   text-align: center;
   margin-top: 15px;
 }
@@ -118,9 +113,9 @@ mat-icon{
 .pedido,
 .unidade,
 .previsao {
-display: flex;
-flex-direction: column;
-gap: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 /* Remover margens dos parágrafos */
@@ -136,11 +131,11 @@ gap: 5px;
   font-weight: bold;
 }
 
-.previsao  p:nth-child(2){
+.previsao p:nth-child(2) {
   font-weight: bold;
 }
 
-.unidade p:nth-child(2){
+.unidade p:nth-child(2) {
   font-weight: bold;
 }
 
@@ -150,7 +145,6 @@ gap: 5px;
 
 .unidade {
   flex: 1;
-
 }
 
 .previsao {
@@ -162,6 +156,55 @@ gap: 5px;
   padding: 15px;
 }
 
+.secao-produtos h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.produto img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.informacoes-produto {
+  flex: 1;
+}
+
+.informacoes-produto p {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.informacoes-produto small {
+  color: #777;
+  font-size: 12px;
+}
+
+.preco-produto {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid #ddd;
+  border-bottom: 2px solid #ddd;
+}
+
+.etapas {
+  border-bottom: 2px solid #ddd;
+}
 
 /* Desktop */
 @media (min-width: 768px) {
@@ -188,15 +231,26 @@ gap: 5px;
     align-items: center;
   }
 
-  .linha-pedido{
+  .linha-pedido {
     font-size: 18px;
   }
 
   .dados-pedido {
-    gap: 50px;
+    flex-direction: row;
   }
 
   .pedido p:nth-child(2) {
     font-size: 24px;
+  }
+
+  .principal {
+    flex-direction: row;
+  }
+  .etapas {
+    flex: 1;
+    border-bottom: unset;
+  }
+  .secao-produtos {
+    flex: 1;
   }
 }

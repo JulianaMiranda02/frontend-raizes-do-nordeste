@@ -31,67 +31,72 @@
         <p>10 Minutos</p>
       </div>
     </div>
-    <div class="linha-pagamento">
-      <div class="etapa">
-        <div class="marcador ativo"></div>
-        <div class="informacao">
-          <span>Pagamento aprovado</span>
-          <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
-        </div>
-      </div>
-    </div>
 
-    <div class="etapa">
-      <div class="marcador"></div>
-      <div class="informacao">
-        <span>Pedido Confirmado</span>
-        <small>{{ horarioEtapa(1) | date:'HH:mm' }}</small>
-      </div>
-    </div>
-
-    <div class="etapa">
-      <div class="marcador"></div>
-      <div class="informacao">
-        <span>Em preparação</span>
-        <small>{{ horarioEtapa(10) | date:'HH:mm' }}</small>
-      </div>
-    </div>
-
-    <div class="etapa">
-      <div class="marcador"></div>
-      <div class="informacao">
-        <span>Saiu para Entrega</span>
-        <small>{{ horarioEtapa(30) | date:'HH:mm' }}</small>
-      </div>
-    </div>
-
-    <div class="etapa ultima linha-ultima">
-      <div class="marcador"></div>
-      <div class="informacao">
-        <span>Entregue</span>
-        <small>{{ horarioEtapa(45) | date:'HH:mm' }}</small>
-      </div>
-    </div>
-
-    <div class="secao-produtos">
-
-      <h3>Produtos</h3>
-
-      <div class="produto" *ngFor="let produto of carrinhoService.pedidoFinalizado">
-
-        <img [src]="produto.link_imagem" [alt]="produto.nome">
-
-        <div class="informacoes-produto">
-          <p>{{ produto.nome }}</p>
-          <small>{{ produto.categoria }}</small>
+    <div class="principal">
+      <div class="etapas">
+        <div class="linha-pagamento">
+          <div class="etapa">
+            <div class="marcador ativo"></div>
+            <div class="informacao">
+              <span>Pagamento aprovado</span>
+              <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
+            </div>
+          </div>
         </div>
 
-        <div class="preco-produto">
-          {{ produto.preco | currency:'BRL' }}
+        <div class="etapa">
+          <div class="marcador"></div>
+          <div class="informacao">
+            <span>Pedido Confirmado</span>
+            <small>{{ horarioEtapa(1) | date:'HH:mm' }}</small>
+          </div>
+        </div>
+
+        <div class="etapa">
+          <div class="marcador"></div>
+          <div class="informacao">
+            <span>Em preparação</span>
+            <small>{{ horarioEtapa(10) | date:'HH:mm' }}</small>
+          </div>
+        </div>
+
+        <div class="etapa">
+          <div class="marcador"></div>
+          <div class="informacao">
+            <span>Saiu para Entrega</span>
+            <small>{{ horarioEtapa(30) | date:'HH:mm' }}</small>
+          </div>
+        </div>
+
+        <div class="etapa ultima linha-ultima">
+          <div class="marcador"></div>
+          <div class="informacao">
+            <span>Entregue</span>
+            <small>{{ horarioEtapa(45) | date:'HH:mm' }}</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="secao-produtos">
+
+        <h3>Produtos</h3>
+
+        <div class="produto" *ngFor="let produto of carrinhoService.pedidoFinalizado">
+
+          <img [src]="produto.link_imagem" [alt]="produto.nome">
+
+          <div class="informacoes-produto">
+            <p>{{ produto.nome }}</p>
+            <small>{{ produto.categoria }}</small>
+          </div>
+
+          <div class="preco-produto">
+            {{ produto.preco | currency:'BRL' }}
+          </div>
+
         </div>
 
       </div>
-
     </div>
 
     <div class="conteudo-mensagem">
