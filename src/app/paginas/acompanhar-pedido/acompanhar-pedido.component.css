@@ -159,6 +159,7 @@ mat-icon {
 .secao-produtos h3 {
   margin-bottom: 20px;
   font-size: 18px;
+  font-weight: bold;
 }
 
 .produto {
@@ -206,6 +207,17 @@ mat-icon {
   border-bottom: 2px solid #ddd;
 }
 
+.informacoes-entrega {
+  width: 100%;
+  padding: 15px;
+}
+
+.informacoes-entrega h3{
+  font-size: 18px;
+  font-weight: bold;
+
+}
+
 /* Desktop */
 @media (min-width: 768px) {
   .container {
@@ -251,6 +263,10 @@ mat-icon {
     border-bottom: unset;
   }
   .secao-produtos {
+    flex: 1;
+  }
+
+  .informacoes-entrega{
     flex: 1;
   }
 }
