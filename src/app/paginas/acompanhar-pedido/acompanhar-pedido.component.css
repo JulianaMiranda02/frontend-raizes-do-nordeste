@@ -167,7 +167,6 @@ mat-icon {
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid #ddd;
 }
 
 .produto img {
@@ -210,6 +209,7 @@ mat-icon {
 .informacoes-entrega {
   width: 100%;
   padding: 15px;
+  border-top: 2px solid #ddd;
 }
 
 .informacoes-entrega h3{
@@ -268,5 +268,6 @@ mat-icon {
 
   .informacoes-entrega{
     flex: 1;
+     border-top: unset
   }
 }

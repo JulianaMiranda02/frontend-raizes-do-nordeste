@@ -16,7 +16,7 @@
       <div class="pedido">
         <p>Pedido</p>
         <p>#{{ numeroPedido }}</p>
-        <span>Realizado em</span>
+        <span>Realizado em:</span>
         <span>{{ dataPedido | date:'dd/MM/yyyy HH:mm' }}</span>
       </div>
 
@@ -68,7 +68,7 @@
           </div>
         </div>
 
-        <div class="etapa ultima linha-ultima">
+        <div class="etapa ultima">
           <div class="marcador"></div>
           <div class="informacao">
             <span>Entregue</span>
@@ -88,12 +88,24 @@
           <div class="informacoes-produto">
             <p>{{ produto.nome }}</p>
             <small>{{ produto.categoria }}</small>
+            <p>{{ produto.quantidade }}x</p>
           </div>
 
           <div class="preco-produto">
-            {{ produto.preco | currency:'BRL' }}
+            {{ produto.preco * produto.quantidade | currency:'BRL' }}
           </div>
+        </div>
 
+        <!-- Resumo da compra -->
+        <div class="resumo-pedido">
+          <p>
+            Frete:
+            {{ frete | currency:'BRL' }}
+          </p>
+          <p class="total">
+            Total:
+            {{ totalPedido | currency:'BRL' }}
+          </p>
         </div>
 
       </div>
