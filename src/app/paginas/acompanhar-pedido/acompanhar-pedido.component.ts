@@ -16,11 +16,11 @@ export class AcompanharPedidoComponent implements OnInit {
 
   dataPedido: Date = new Date(); // Armazena a data e o horário em que o pedido foi realizado.
 
-  tipoEntrega: string = '';  // Tipo de recebimento
+  tipoEntrega: string = ''; // Tipo de recebimento
 
-  frete: number = 0;  // Valor do frete
+  frete: number = 0; // Valor do frete
 
-  totalPedido: number = 0;  // Total da compra
+  totalPedido: number = 0; // Total da compra
 
   constructor(public carrinhoService: CarrinhoService) {}
 
@@ -36,38 +36,30 @@ export class AcompanharPedidoComponent implements OnInit {
     this.tipoEntrega = localStorage.getItem('tipoEntrega') || '';
 
     // Recupera o frete
-    this.frete = Number(
-      localStorage.getItem('fretePedido') || 0
-    );
+    this.frete = Number(localStorage.getItem('fretePedido') || 0);
 
     // Recupera o total da compra
     const totalSalvo = localStorage.getItem('totalPedido');
 
     if (totalSalvo !== null) {
-
       this.totalPedido = Number(totalSalvo);
-
     } else {
-
       // Calcula o total caso ainda não exista valor salvo
       const subtotal = this.carrinhoService.pedidoFinalizado.reduce(
-        (total, produto) =>
-          total + produto.preco * produto.quantidade,
-        0
+        (total, produto) => total + produto.preco * produto.quantidade,
+        0,
       );
 
       this.totalPedido = subtotal + this.frete;
     }
 
     // Recupera os dados de entrega
-    const dadosSalvos: string | null =
-      localStorage.getItem('dadosEntrega');
+    const dadosSalvos: string | null = localStorage.getItem('dadosEntrega');
 
     if (dadosSalvos) {
       this.dadosEntrega = JSON.parse(dadosSalvos);
     }
   }
-
 
   // Método responsável por calcular o horário de uma etapa do pedido
   horarioEtapa(minutos: number): Date {
@@ -79,4 +71,6 @@ export class AcompanharPedidoComponent implements OnInit {
 
     return horario;
   }
+
+
 }

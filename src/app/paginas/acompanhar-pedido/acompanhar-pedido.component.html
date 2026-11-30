@@ -98,14 +98,18 @@
 
         <!-- Resumo da compra -->
         <div class="resumo-pedido">
+          <div class="linha-resumo">
           <p>
             Frete:
             {{ frete | currency:'BRL' }}
           </p>
-          <p class="total">
+          </div>
+          <div class="linha-resumo total">
+          <p>
             Total:
             {{ totalPedido | currency:'BRL' }}
           </p>
+          </div>
         </div>
 
       </div>

@@ -210,12 +210,32 @@ mat-icon {
   width: 100%;
   padding: 15px;
   border-top: 2px solid #ddd;
+  font-size: 15px;
 }
 
-.informacoes-entrega h3{
+.informacoes-entrega h3 {
   font-size: 18px;
   font-weight: bold;
+}
 
+/* Resumo do pedido */
+.resumo-pedido {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.linha-resumo{
+  font-size: 14px;
+  color: #555;
+}
+
+.linha-resumo.total{
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
 }
 
 /* Desktop */
@@ -266,8 +286,8 @@ mat-icon {
     flex: 1;
   }
 
-  .informacoes-entrega{
+  .informacoes-entrega {
     flex: 1;
-     border-top: unset
+    border-top: unset;
   }
 }

@@ -113,4 +113,20 @@ export class DadosEntregaComponent {
     // Vai para a tela de pagamento
     this.router.navigate(['/selecionar-pagamento']);
   }
+
+  formatarCep(): void {
+
+  // Remove tudo que não for número
+  let valor = this.cep.replace(/\D/g, '');
+
+  // Limita a 8 números
+  valor = valor.substring(0, 8);
+
+  // Adiciona o hífen depois dos 5 primeiros números
+  if (valor.length > 5) {
+    valor = valor.replace(/^(\d{5})(\d{1,3})$/, '$1-$2');
+  }
+
+  this.cep = valor;
+}
 }

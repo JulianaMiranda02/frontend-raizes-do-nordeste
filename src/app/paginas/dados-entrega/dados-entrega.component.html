@@ -74,7 +74,7 @@
     <!-- CEP -->
     <mat-form-field appearance="fill">
         <mat-label>CEP</mat-label>
-        <input matInput placeholder="00000-000" maxlength="9" [(ngModel)]="cep" (blur)="consultarCep()">
+        <input matInput placeholder="00000-000" maxlength="9" [(ngModel)]="cep" (input)="formatarCep()" (blur)="consultarCep()">
     </mat-form-field>
 
     <!-- Telefone -->
