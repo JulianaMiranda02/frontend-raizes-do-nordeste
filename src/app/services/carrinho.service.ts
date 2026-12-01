@@ -62,7 +62,6 @@ export class CarrinhoService {
     this.tipoEntrega = '';
   }
 
-
   // Lista que armazena os produtos do pedido finalizado
   pedidoFinalizado: Produto[] = [];
 
@@ -82,6 +81,14 @@ export class CarrinhoService {
       'pedidoFinalizado',
       JSON.stringify(this.pedidoFinalizado),
     );
+
+    // Salva a data e hora em que o pedido foi realizado
+    localStorage.setItem('dataPedido', new Date().toISOString());
+
+    // Gera e salva o número do pedido
+    const numeroPedido = Math.floor(Math.random() * 999) + 1;
+
+    localStorage.setItem('numeroPedido', numeroPedido.toString());
 
     // Salva o tipo de entrega
     localStorage.setItem('tipoEntrega', this.tipoEntrega);
