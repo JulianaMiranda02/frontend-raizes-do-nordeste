@@ -117,7 +117,8 @@
 
       </div>
 
-      <div class="informacoes-entrega">
+      <!-- ENTREGA EM DOMICÍLIO -->
+      <div class="informacoes-entrega" *ngIf="tipoEntrega === 'entrega'">
 
         <h3>Informações de Entrega</h3>
         <p>
@@ -139,6 +140,19 @@
         </p>
 
       </div>
+      <!-- RETIRADA NA LOJA -->
+      <div class="informacoes-entrega" *ngIf="tipoEntrega === 'retirada'">
+
+        <h3>Informações para Retirada</h3>
+
+        <p><strong>Unidade:</strong> {{ unidadeSelecionada }}</p>
+
+        <p><strong>Endereço:</strong> {{ enderecoUnidade }}</p>
+
+        <p>Retire seu pedido diretamente na unidade selecionada.</p>
+
+      </div>
+
     </div>
 
     <div class="conteudo-mensagem">

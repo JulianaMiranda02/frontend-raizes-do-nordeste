@@ -24,6 +24,7 @@ export class CardapioComponent implements OnInit {
   ngOnInit(): void {
     this.produtosService.listarProdutos().subscribe({
       next: (dados) => {
+      
         this.produtos = dados;
         this.produtos_filtro = dados;
         this.carregando = false;
@@ -63,26 +64,26 @@ export class CardapioComponent implements OnInit {
       preco: preco,
       categoria: categoria,
       link_imagem: link_imagem,
-      quantidade: 1
+      quantidade: 1,
     });
 
-//  TESTE PARA VER APARECE NO CARRINHO
-  console.log('Produtos no carrinho:', this.carrinhoService.carrinho);
+    //  TESTE PARA VER APARECE NO CARRINHO
+    console.log('Produtos no carrinho:', this.carrinhoService.carrinho);
   }
 
-  clicouBotaoRemover(id:number) {
+  clicouBotaoRemover(id: number) {
+    const indice = this.carrinhoService.carrinho.findIndex(
+      (produto) => produto.id === id,
+    );
 
-    const indice = this.carrinhoService.carrinho.findIndex(produto => produto.id === id);
-
-    if (indice !== -1){
+    if (indice !== -1) {
       this.carrinhoService.carrinho.splice(indice, 1);
     }
-
   }
 
   mostrarQuantidadeProduto(id: number) {
     const quantidade = this.carrinhoService.carrinho.filter(
-      produto => produto.id === id
+      (produto) => produto.id === id,
     ).length;
 
     return quantidade;

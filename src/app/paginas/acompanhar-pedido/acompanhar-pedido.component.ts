@@ -12,6 +12,8 @@ export class AcompanharPedidoComponent implements OnInit {
 
   unidadeSelecionada: string = ''; // Armazena o nome da unidade selecionada pelo usuário
 
+  enderecoUnidade: string = '';
+
   dadosEntrega: any = {}; // Armazenar os dados recuperados do LocalStorage.
 
   dataPedido: Date = new Date(); // Armazena a data e o horário em que o pedido foi realizado.
@@ -22,18 +24,41 @@ export class AcompanharPedidoComponent implements OnInit {
 
   totalPedido: number = 0; // Total da compra
 
+   // Dados das unidades
+  unidades: any = {
+    'recife': {
+      nome: 'Recife – Centro',
+      endereco: 'Rua do Imperador, 350 – Santo Antônio, Recife/PE – CEP 50010-240' 
+    },
+    'boa-vista': {
+      nome: 'Recife – Boa Vista',
+      endereco: 'Rua da Aurora, 820 – Boa Vista, Recife/PE – CEP 50050-000'
+    },
+    'coelhos': {
+      nome: 'Recife – Coelhos',
+      endereco: 'Rua dos Coelhos, 150 – Coelhos, Recife/PE – CEP 50070-550'
+    }
+  };
+
   constructor(public carrinhoService: CarrinhoService) {}
 
   ngOnInit(): void {
-    // Recupera do serviço a unidade selecionada pelo usuário
-    this.unidadeSelecionada = this.carrinhoService.unidadeSelecionada;
-
+  
     this.carrinhoService.carregarPedido();
 
     console.log('Produtos do pedido:', this.carrinhoService.pedidoFinalizado);
 
+    const unidadeSalva = localStorage.getItem('unidadeSelecionada') || '';
+
+    const unidade = this.unidades[unidadeSalva];
+
+    if (unidade) {
+      this.unidadeSelecionada = unidade.nome;
+      this.enderecoUnidade = unidade.endereco;
+    }
+
     // Recupera o tipo de recebimento
-    this.tipoEntrega = localStorage.getItem('tipoEntrega') || '';
+    this.tipoEntrega = (localStorage.getItem('tipoEntrega') || '').toLowerCase();
 
     // Recupera o frete
     this.frete = Number(localStorage.getItem('fretePedido') || 0);
@@ -71,6 +96,4 @@ export class AcompanharPedidoComponent implements OnInit {
 
     return horario;
   }
-
-
 }

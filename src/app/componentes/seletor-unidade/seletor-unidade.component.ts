@@ -22,13 +22,15 @@ export class SeletorUnidadeComponent implements OnInit {
 
   ngOnInit(): void {
     this.unidadeSelecionada = localStorage.getItem('unidadeSelecionada') || '';
-
-    this.carrinhoService.unidadeSelecionada = this.unidadeSelecionada;
   }
 
   selecionarUnidade(): void {
     this.carrinhoService.unidadeSelecionada = this.unidadeSelecionada;
 
-    localStorage.setItem('unidadeSelecionada', this.unidadeSelecionada);
+    // salvar a unidade no localstorage
+    localStorage.setItem(
+    'unidadeSelecionada',
+    this.unidadeSelecionada
+  );
   }
 }

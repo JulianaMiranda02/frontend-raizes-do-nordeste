@@ -13,6 +13,8 @@ export class CarrinhoService {
   // Tipo de recebimento escolhido
   tipoEntrega: string = '';
 
+  unidadeSelecionada: string = '';
+
   // Valor do frete
   frete: number = 0;
 
@@ -60,11 +62,6 @@ export class CarrinhoService {
     this.tipoEntrega = '';
   }
 
-  unidadeSelecionada: string = '';
-
-  carregarUnidade(): void {
-    this.unidadeSelecionada = localStorage.getItem('unidadeSelecionada') || '';
-  }
 
   // Lista que armazena os produtos do pedido finalizado
   pedidoFinalizado: Produto[] = [];
