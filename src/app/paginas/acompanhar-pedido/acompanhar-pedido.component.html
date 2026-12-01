@@ -33,13 +33,16 @@
     </div>
 
     <div class="principal">
-      <div class="etapas">
-        <div class="linha-pagamento">
-          <div class="etapa">
-            <div class="marcador ativo"></div>
-            <div class="informacao">
-              <span>Pagamento aprovado</span>
-              <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
+      <div class="status-pedido">
+        <h3>Status</h3>
+        <div class="etapas">
+          <div class="linha-pagamento">
+            <div class="etapa">
+              <div class="marcador ativo"></div>
+              <div class="informacao">
+                <span>Pagamento aprovado</span>
+                <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
+              </div>
             </div>
           </div>
         </div>
@@ -99,16 +102,16 @@
         <!-- Resumo da compra -->
         <div class="resumo-pedido">
           <div class="linha-resumo">
-          <p>
-            Frete:
-            {{ frete | currency:'BRL' }}
-          </p>
+            <p>
+              Frete:
+              {{ frete | currency:'BRL' }}
+            </p>
           </div>
           <div class="linha-resumo total">
-          <p>
-            Total:
-            {{ totalPedido | currency:'BRL' }}
-          </p>
+            <p>
+              Total:
+              {{ totalPedido | currency:'BRL' }}
+            </p>
           </div>
         </div>
 

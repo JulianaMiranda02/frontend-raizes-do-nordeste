@@ -202,10 +202,6 @@ mat-icon {
   border-bottom: 2px solid #ddd;
 }
 
-.etapas {
-  border-bottom: 2px solid #ddd;
-}
-
 .informacoes-entrega {
   width: 100%;
   padding: 15px;
@@ -216,6 +212,7 @@ mat-icon {
 .informacoes-entrega h3 {
   font-size: 18px;
   font-weight: bold;
+  margin-bottom: 20px;
 }
 
 /* Resumo do pedido */
@@ -236,6 +233,19 @@ mat-icon {
   font-size: 14px;
   font-weight: bold;
   color: #222;
+}
+
+/* Coluna de status */
+.status-pedido {
+  flex: 1;
+  padding: 15px;
+  border-bottom: 2px solid #ddd;
+}
+
+.status-pedido h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }
 
 /* Desktop */
@@ -290,4 +300,10 @@ mat-icon {
     flex: 1;
     border-top: unset;
   }
+
+  .status-pedido{
+    border-bottom: unset;
+  }
+
+
 }
