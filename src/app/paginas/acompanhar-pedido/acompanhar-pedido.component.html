@@ -32,10 +32,17 @@
       </div>
     </div>
 
+
+    <!-- PAGAMENTO APROVADO -->
     <div class="principal">
+
       <div class="status-pedido">
+
         <h3>Status</h3>
+
         <div class="etapas">
+
+          <!-- PAGAMENTO APROVADO -->
           <div class="linha-pagamento">
             <div class="etapa">
               <div class="marcador ativo"></div>
@@ -45,39 +52,61 @@
               </div>
             </div>
           </div>
+
+          <!-- PEDIDO CONFIRMADO -->
+          <div class="etapa">
+            <div class="marcador"></div>
+            <div class="informacao">
+              <span>Pedido confirmado</span>
+              <small>{{ horarioEtapa(1) | date:'HH:mm' }}</small>
+            </div>
+          </div>
+
+          <!-- EM PREPARAÇÃO -->
+          <div class="etapa">
+            <div class="marcador"></div>
+            <div class="informacao">
+              <span>Em preparação</span>
+              <small>{{ horarioEtapa(10) | date:'HH:mm' }}</small>
+            </div>
+          </div>
+
+          <!-- ENTREGA -->
+          <ng-container *ngIf="tipoEntrega === 'entrega'">
+
+            <div class="etapa">
+              <div class="marcador"></div>
+              <div class="informacao">
+                <span>Saiu para entrega</span>
+                <small>{{ horarioEtapa(30) | date:'HH:mm' }}</small>
+              </div>
+            </div>
+
+            <div class="etapa ultima">
+              <div class="marcador"></div>
+              <div class="informacao">
+                <span>Entregue</span>
+                <small>{{ horarioEtapa(45) | date:'HH:mm' }}</small>
+              </div>
+            </div>
+
+          </ng-container>
+
+          <!-- RETIRADA -->
+          <ng-container *ngIf="tipoEntrega === 'retirada'">
+
+            <div class="etapa ultima">
+              <div class="marcador"></div>
+              <div class="informacao">
+                <span>Pronto para retirada</span>
+                <small>{{ horarioEtapa(30) | date:'HH:mm' }}</small>
+              </div>
+            </div>
+
+          </ng-container>
+
         </div>
 
-        <div class="etapa">
-          <div class="marcador"></div>
-          <div class="informacao">
-            <span>Pedido Confirmado</span>
-            <small>{{ horarioEtapa(1) | date:'HH:mm' }}</small>
-          </div>
-        </div>
-
-        <div class="etapa">
-          <div class="marcador"></div>
-          <div class="informacao">
-            <span>Em preparação</span>
-            <small>{{ horarioEtapa(10) | date:'HH:mm' }}</small>
-          </div>
-        </div>
-
-        <div class="etapa">
-          <div class="marcador"></div>
-          <div class="informacao">
-            <span>Saiu para Entrega</span>
-            <small>{{ horarioEtapa(30) | date:'HH:mm' }}</small>
-          </div>
-        </div>
-
-        <div class="etapa ultima">
-          <div class="marcador"></div>
-          <div class="informacao">
-            <span>Entregue</span>
-            <small>{{ horarioEtapa(45) | date:'HH:mm' }}</small>
-          </div>
-        </div>
       </div>
 
       <div class="secao-produtos">
@@ -149,7 +178,7 @@
 
         <p><strong>Endereço:</strong> {{ enderecoUnidade }}</p>
 
-        <p>Retire seu pedido diretamente na unidade selecionada.</p>
+        <p>Retire seu pedido diretamente na unidade.</p>
 
       </div>
 
