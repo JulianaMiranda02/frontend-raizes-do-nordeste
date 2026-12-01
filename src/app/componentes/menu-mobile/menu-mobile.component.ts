@@ -2,6 +2,7 @@ import { CarrinhoService } from 'src/app/services/carrinho.service';
 import { MenuService } from '../../services/menu.service';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-menu-mobile',
@@ -13,6 +14,7 @@ export class MenuMobileComponent {
     private menuService: MenuService,
     private carrinhoService: CarrinhoService,
     private router: Router,
+    private snackBar: MatSnackBar,
   ) {}
 
   clicouHamburguer() {
@@ -39,5 +41,20 @@ export class MenuMobileComponent {
       this.router.url === '/selecionar-pagamento' ||
       this.router.url === '/acompanhar-pedido'
     );
+  }
+
+  // verifica se o cliente selecionou uma unidade antes ir para carrinho
+  irParaCarrinho(): void {
+    if (!this.carrinhoService.unidadeSelecionada) {
+      this.snackBar.open(
+        'É necessário escolher uma unidade antes de acessar o carrinho.',
+        'Fechar',
+        { duration: 3000 },
+      );
+
+      return;
+    }
+
+    this.router.navigate(['/carrinho']);
   }
 }

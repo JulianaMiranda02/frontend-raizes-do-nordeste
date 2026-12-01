@@ -1,6 +1,7 @@
 import { CarrinhoService } from './../../services/carrinho.service';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-menu-desktop',
@@ -13,6 +14,7 @@ export class MenuDesktopComponent {
   constructor(
     private carrinhoService: CarrinhoService,
     private router: Router,
+    private snackBar: MatSnackBar,
   ) {}
 
   // Verifica se a rota atual é a página do carrinho
@@ -35,5 +37,20 @@ export class MenuDesktopComponent {
       this.router.url === '/selecionar-pagamento' ||
       this.router.url === '/acompanhar-pedido'
     );
+  }
+
+  //verifica se o cliente selecionou uma unidade, antes de ir para  o carrinho.
+  irParaCarrinho(): void {
+    if (!this.carrinhoService.unidadeSelecionada) {
+      this.snackBar.open(
+        'É necessário escolher uma unidade antes de acessar o carrinho.',
+        'Fechar',
+        { duration: 3000 },
+      );
+
+      return;
+    }
+
+    this.router.navigate(['/carrinho']);
   }
 }

@@ -62,6 +62,10 @@ export class CarrinhoService {
 
   unidadeSelecionada: string = '';
 
+  carregarUnidade(): void {
+    this.unidadeSelecionada = localStorage.getItem('unidadeSelecionada') || '';
+  }
+
   // Lista que armazena os produtos do pedido finalizado
   pedidoFinalizado: Produto[] = [];
 
@@ -92,45 +96,33 @@ export class CarrinhoService {
     localStorage.setItem('totalPedido', totalPedido.toString());
   }
 
- 
-carregarPedido(): void {
+  carregarPedido(): void {
+    // Recupera os produtos salvos
+    const pedidoSalvo = localStorage.getItem('pedidoFinalizado');
 
-  // Recupera os produtos salvos
-  const pedidoSalvo = localStorage.getItem('pedidoFinalizado');
+    if (pedidoSalvo) {
+      const produtos: Produto[] = JSON.parse(pedidoSalvo);
 
-  if (pedidoSalvo) {
+      // Cria uma lista para armazenar produtos agrupados
+      const produtosAgrupados: Produto[] = [];
 
-    const produtos: Produto[] = JSON.parse(pedidoSalvo);
+      produtos.forEach((produto) => {
+        // Procura se o produto já existe na lista
+        const produtoExistente = produtosAgrupados.find(
+          (p) => p.id === produto.id,
+        );
 
-    // Cria uma lista para armazenar produtos agrupados
-    const produtosAgrupados: Produto[] = [];
+        if (produtoExistente) {
+          // Soma as quantidades
+          produtoExistente.quantidade += produto.quantidade;
+        } else {
+          // Adiciona uma cópia do produto
+          produtosAgrupados.push({ ...produto });
+        }
+      });
 
-    produtos.forEach(produto => {
-
-      // Procura se o produto já existe na lista
-      const produtoExistente = produtosAgrupados.find(
-        p => p.id === produto.id
-      );
-
-      if (produtoExistente) {
-
-        // Soma as quantidades
-        produtoExistente.quantidade += produto.quantidade;
-
-      } else {
-
-        // Adiciona uma cópia do produto
-        produtosAgrupados.push({ ...produto });
-
-      }
-
-    });
-
-    // Atualiza a lista do pedido
-    this.pedidoFinalizado = produtosAgrupados;
-
+      // Atualiza a lista do pedido
+      this.pedidoFinalizado = produtosAgrupados;
+    }
   }
-
-}
-
 }

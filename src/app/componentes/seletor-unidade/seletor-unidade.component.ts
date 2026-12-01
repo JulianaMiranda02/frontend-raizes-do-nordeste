@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CarrinhoService } from 'src/app/services/carrinho.service';
 interface Unidade {
   value: string;
@@ -9,7 +9,7 @@ interface Unidade {
   templateUrl: './seletor-unidade.component.html',
   styleUrls: ['./seletor-unidade.component.css'],
 })
-export class SeletorUnidadeComponent {
+export class SeletorUnidadeComponent implements OnInit {
   unidadeSelecionada: string = '';
 
   constructor(private carrinhoService: CarrinhoService) {}
@@ -20,7 +20,15 @@ export class SeletorUnidadeComponent {
     { value: 'coelhos', viewValue: 'Recife – Coelhos' },
   ];
 
-  selecionarUnidade() {
+  ngOnInit(): void {
+    this.unidadeSelecionada = localStorage.getItem('unidadeSelecionada') || '';
+
     this.carrinhoService.unidadeSelecionada = this.unidadeSelecionada;
+  }
+
+  selecionarUnidade(): void {
+    this.carrinhoService.unidadeSelecionada = this.unidadeSelecionada;
+
+    localStorage.setItem('unidadeSelecionada', this.unidadeSelecionada);
   }
 }
