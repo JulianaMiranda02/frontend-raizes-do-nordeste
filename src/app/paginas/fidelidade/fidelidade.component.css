@@ -1,0 +1,19 @@
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+}

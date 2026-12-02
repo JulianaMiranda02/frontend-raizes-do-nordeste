@@ -113,4 +113,8 @@ export class AcompanharPedidoComponent implements OnInit {
 
     return horario;
   }
+
+  //Pensar futuramente :armazenar vários pedidos diferentes, precisa salvar o número junto com cada pedido p
 }
+// arrumar menu mobile ao clicar meus pedidos não funciona
+// incluir funcionalidade ver meus pontos

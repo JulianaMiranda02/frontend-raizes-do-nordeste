@@ -1,0 +1,50 @@
+/* Menus */
+.menu-mobile {
+  display: block;
+}
+
+.menu-desktop {
+  display: none;
+}
+.container {
+  padding: 15px;
+  width: 100%;
+}
+
+.linha-pedido {
+  border-top: 2px solid #ddd;
+  padding: 15px;
+  font-size: 16px;
+}
+
+/* Botão */
+.btn-pedido {
+  margin-top: 15px;
+  width: 100%;
+}
+
+.linha-divisa{
+    border-bottom: 2px solid #ddd;
+    padding: 15px;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .menu-mobile {
+    display: none;
+  }
+
+  .menu-desktop {
+    display: block;
+  }
+
+.linha-pedido{
+    font-size: 18px;
+}
+
+.btn-pedido {
+    width: unset;
+  }
+
+  
+}
