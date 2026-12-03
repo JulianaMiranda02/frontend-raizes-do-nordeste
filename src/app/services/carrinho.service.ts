@@ -1,32 +1,45 @@
+
 import { Injectable } from '@angular/core';
 import { Produto } from '../models/produto';
+
+// Estrutura de cada pedido
+export interface Pedido {
+  numero: number;
+  data: string;
+  produtos: Produto[];
+  subtotal: number;
+  frete: number;
+  total: number;
+  tipoEntrega: string;
+  unidadeSelecionada: string;
+  dadosEntrega: any;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class CarrinhoService {
+
   constructor() {}
 
   // Lista de produtos do carrinho
   carrinho: Produto[] = [];
 
-  // Tipo de recebimento escolhido
+  // Dados de entrega
   tipoEntrega: string = '';
-
   unidadeSelecionada: string = '';
-
-  // Valor do frete
   frete: number = 0;
+
+  // Produtos do pedido finalizado
+  pedidoFinalizado: Produto[] = [];
+
+  // Pedido que será acompanhado
+  pedidoSelecionado: Pedido | null = null;
 
   // Define o tipo de recebimento e atualiza o frete
   definirEntrega(tipo: string): void {
     this.tipoEntrega = tipo;
-
-    if (tipo === 'entrega') {
-      this.frete = 10;
-    } else {
-      this.frete = 0;
-    }
+    this.frete = tipo === 'entrega' ? 10 : 0;
   }
 
   // Atualiza o valor do frete
@@ -34,11 +47,12 @@ export class CarrinhoService {
     this.frete = valor;
   }
 
-  // Calcula o subtotal dos produtos
+  // Calcula o subtotal
   get subtotal(): number {
     return this.carrinho.reduce(
-      (total, produto) => total + produto.preco * produto.quantidade,
-      0,
+      (total, produto) =>
+        total + produto.preco * produto.quantidade,
+      0
     );
   }
 
@@ -46,87 +60,168 @@ export class CarrinhoService {
   get quantidadeItens(): number {
     return this.carrinho.reduce(
       (total, produto) => total + produto.quantidade,
-      0,
+      0
     );
   }
 
-  // Calcula o total da compra com frete
+  // Calcula o total da compra
   get total(): number {
     return this.subtotal + this.frete;
   }
 
-  // Limpa todos os produtos do carrinho
+  // Limpa o carrinho
   limparCarrinho(): void {
     this.carrinho = [];
     this.frete = 0;
     this.tipoEntrega = '';
   }
 
-  // Lista que armazena os produtos do pedido finalizado
-  pedidoFinalizado: Produto[] = [];
+  // Finaliza e salva um pedido
+  salvarPedido(): Pedido | null {
 
-  // Método responsável por salvar os produtos do carrinho
-  salvarPedido(): void {
-    // Copia todos os produtos do carrinho para a lista de pedido finalizado
-    this.pedidoFinalizado = [...this.carrinho];
+    if (this.carrinho.length === 0) {
+      console.log('Carrinho vazio. Não foi possível finalizar.');
+      return null;
+    }
 
-    // Define o frete conforme o tipo de recebimento
-    this.frete = this.tipoEntrega === 'entrega' ? 10 : 0;
+    // Copia os produtos do carrinho
+    const produtos = this.carrinho.map(produto => ({
+      ...produto
+    }));
 
-    // Calcula o total da compra
-    const totalPedido = this.subtotal + this.frete;
-
-    // Salva os produtos
-    localStorage.setItem(
-      'pedidoFinalizado',
-      JSON.stringify(this.pedidoFinalizado),
+    const subtotal = produtos.reduce(
+      (total, produto) =>
+        total + produto.preco * produto.quantidade,
+      0
     );
 
-    // Salva a data e hora em que o pedido foi realizado
-    localStorage.setItem('dataPedido', new Date().toISOString());
+    this.frete = this.tipoEntrega === 'entrega' ? 10 : 0;
 
-    // Gera e salva o número do pedido
-    const numeroPedido = Math.floor(Math.random() * 999) + 1;
+    const totalPedido = subtotal + this.frete;
 
+    const numeroPedido = Math.floor(
+      Math.random() * 900000
+    ) + 100000;
+
+    const dataPedido = new Date().toISOString();
+
+    // Cria o pedido completo
+    const novoPedido: Pedido = {
+      numero: numeroPedido,
+      data: dataPedido,
+      produtos: produtos,
+      subtotal: subtotal,
+      frete: this.frete,
+      total: totalPedido,
+      tipoEntrega: this.tipoEntrega,
+      unidadeSelecionada: this.unidadeSelecionada,
+      dadosEntrega: JSON.parse(
+        localStorage.getItem('dadosEntrega') || '{}'
+      )
+    };
+
+    // Recupera o histórico de pedidos
+    const historico: Pedido[] = JSON.parse(
+      localStorage.getItem('meusPedidos') || '[]'
+    );
+
+    // Adiciona sem apagar os pedidos anteriores
+    historico.unshift(novoPedido);
+
+    localStorage.setItem(
+      'meusPedidos',
+      JSON.stringify(historico)
+    );
+
+    // Seleciona o pedido recém-finalizado
+    this.selecionarPedido(numeroPedido);
+
+    // Mantém compatibilidade com o código antigo
+    this.pedidoFinalizado = produtos;
+
+    localStorage.setItem(
+      'pedidoFinalizado',
+      JSON.stringify(produtos)
+    );
+
+    localStorage.setItem('dataPedido', dataPedido);
     localStorage.setItem('numeroPedido', numeroPedido.toString());
-
-    // Salva o tipo de entrega
     localStorage.setItem('tipoEntrega', this.tipoEntrega);
-
-    // Salva o valor do frete
     localStorage.setItem('fretePedido', this.frete.toString());
-
-    // Salva o total da compra
     localStorage.setItem('totalPedido', totalPedido.toString());
+    localStorage.setItem(
+      'unidadeSelecionada',
+      this.unidadeSelecionada
+    );
+
+    return novoPedido;
   }
 
+  // Recupera todos os pedidos
+  listarPedidos(): Pedido[] {
+    return JSON.parse(
+      localStorage.getItem('meusPedidos') || '[]'
+    );
+  }
+
+  // Seleciona um pedido específico pelo número
+  selecionarPedido(numero: number): Pedido | null {
+
+    const historico = this.listarPedidos();
+
+    const pedido = historico.find(
+      p => p.numero === numero
+    );
+
+    if (!pedido) {
+      return null;
+    }
+
+    this.pedidoSelecionado = pedido;
+
+    localStorage.setItem(
+      'pedidoSelecionado',
+      JSON.stringify(pedido)
+    );
+
+    return pedido;
+  }
+
+  // Recupera o pedido selecionado
+  carregarPedidoSelecionado(): Pedido | null {
+
+    const pedidoSalvo = localStorage.getItem(
+      'pedidoSelecionado'
+    );
+
+    if (!pedidoSalvo) {
+      return null;
+    }
+
+    this.pedidoSelecionado = JSON.parse(pedidoSalvo);
+
+    this.pedidoFinalizado =
+      this.pedidoSelecionado?.produtos || [];
+
+    return this.pedidoSelecionado;
+  }
+
+  // Carrega os produtos para compatibilidade com a tela antiga
   carregarPedido(): void {
-    // Recupera os produtos salvos
-    const pedidoSalvo = localStorage.getItem('pedidoFinalizado');
+
+    const pedido = this.carregarPedidoSelecionado();
+
+    if (pedido) {
+      this.pedidoFinalizado = pedido.produtos;
+      return;
+    }
+
+    const pedidoSalvo = localStorage.getItem(
+      'pedidoFinalizado'
+    );
 
     if (pedidoSalvo) {
-      const produtos: Produto[] = JSON.parse(pedidoSalvo);
-
-      // Cria uma lista para armazenar produtos agrupados
-      const produtosAgrupados: Produto[] = [];
-
-      produtos.forEach((produto) => {
-        // Procura se o produto já existe na lista
-        const produtoExistente = produtosAgrupados.find(
-          (p) => p.id === produto.id,
-        );
-
-        if (produtoExistente) {
-          // Soma as quantidades
-          produtoExistente.quantidade += produto.quantidade;
-        } else {
-          // Adiciona uma cópia do produto
-          produtosAgrupados.push({ ...produto });
-        }
-      });
-
-      // Atualiza a lista do pedido
-      this.pedidoFinalizado = produtosAgrupados;
+      this.pedidoFinalizado = JSON.parse(pedidoSalvo);
     }
   }
 }

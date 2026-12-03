@@ -7,152 +7,69 @@
 </div>
 
 <div class="container">
+
   <h1>Meus Pedidos</h1>
+
   <p>Acompanhe seus pedidos e consulte seu histórico.</p>
 
-  <div class="linha-pedido">
-  </div>
+  <div class="linha-pedido"></div>
 
   <h2>Histórico de Pedidos</h2>
+
   <div class="cards">
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 142</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
+
+    <!-- Percorre todos os pedidos -->
+    <div *ngFor="let pedido of pedidos">
+
+      <mat-card class="example-card">
+
+        <mat-card-header>
+          <mat-card-title>
+            Pedido # {{ pedido.numero }}
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+
+          <p>
+            {{ pedido.data | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+
+          <p>
+            {{ quantidadeProdutos(pedido.produtos) }} produtos
+          </p>
+
+          <p>
+            {{ pedido.total | currency:'BRL' }}
+          </p>
+
+          <p>
+            Unidade: {{ nomeUnidade(pedido.unidadeSelecionada) }}
+          </p>
+
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button
+            mat-raised-button
+            color="primary"
+            class="btn-pedido"
+            (click)="verPedido(pedido.numero)">
+
+            Ver Pedido
+
+          </button>
+        </mat-card-actions>
+
+      </mat-card>
+
+    </div>
+
+    <!-- Mensagem quando não existem pedidos -->
+    <div *ngIf="pedidos.length === 0">
+      <p>Você ainda não possui pedidos.</p>
+    </div>
+
   </div>
 
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 147</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 152</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-   <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 152</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 152</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 152</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 152</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-  <div>
-    <mat-card class="example-card">
-      <mat-card-header>
-        <mat-card-title>Pedido # 152</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <p>01/01/2020 12:12</p>
-        <p>4 produtos</p>
-        <p>R$ 58,00</p>
-        <p>Unidade: Recife-Centro</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" class="btn-pedido">Ver Pedido</button>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-
-   
-  </div>
 </div>
-
-  
