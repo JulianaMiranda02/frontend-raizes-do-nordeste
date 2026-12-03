@@ -35,7 +35,8 @@ export class MenuDesktopComponent {
       this.router.url === '/dados-entrega' ||
       this.router.url === '/selecao-entrega' ||
       this.router.url === '/selecionar-pagamento' ||
-      this.router.url === '/acompanhar-pedido'
+      this.router.url === '/acompanhar-pedido' ||
+      this.router.url === '/meus-pedidos' 
     );
   }
 

@@ -28,6 +28,9 @@ import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.com
 import { FormsModule } from '@angular/forms';
 import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
 import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
+import { FidelidadeComponent } from './paginas/fidelidade/fidelidade.component';
+import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.component';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 
 @NgModule({
@@ -44,6 +47,8 @@ import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanha
     DadosEntregaComponent,
     SelecionarPagamentoComponent,
     AcompanharPedidoComponent,
+    FidelidadeComponent,
+    MeusPedidosComponent,
   ],
   imports: [
     BrowserModule,
@@ -64,6 +69,7 @@ import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanha
     MatDividerModule,
     MatSnackBarModule,
     MatRadioModule,
+    MatButtonToggleModule,
   ],
   providers: [],
   bootstrap: [AppComponent],

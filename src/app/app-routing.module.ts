@@ -8,6 +8,8 @@ import { SelecaoEntregaComponent } from './paginas/selecao-entrega/selecao-entre
 import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.component';
 import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
 import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
+import { FidelidadeComponent } from './paginas/fidelidade/fidelidade.component';
+import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -18,6 +20,9 @@ const routes: Routes = [
   { path: 'dados-entrega', component: DadosEntregaComponent },
   { path: 'selecionar-pagamento', component: SelecionarPagamentoComponent },
   { path: 'acompanhar-pedido', component: AcompanharPedidoComponent },
+  { path: 'fidelidade', component: FidelidadeComponent },
+  { path: 'meus-pedidos', component: MeusPedidosComponent },
+
 ];
 
 @NgModule({

@@ -19,14 +19,17 @@
 
 /* Botão */
 .btn-pedido {
-  margin-top: 15px;
   width: 100%;
+  margin-bottom: 10px;
 }
 
-.linha-divisa{
-    border-bottom: 2px solid #ddd;
-    padding: 15px;
+
+.cards{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+
 
 /* Desktop */
 @media (min-width: 768px) {
@@ -42,9 +45,11 @@
     font-size: 18px;
 }
 
-.btn-pedido {
-    width: unset;
-  }
+
+.cards{
+  flex-direction: row;
+  flex-wrap: wrap;
+}
 
   
 }
