@@ -43,62 +43,55 @@ export class AcompanharPedidoComponent implements OnInit {
   constructor(public carrinhoService: CarrinhoService) {}
 
   ngOnInit(): void {
-    this.carrinhoService.carregarPedido();
+    // Recupera o pedido selecionado
+    const pedido =
+      this.carrinhoService.carregarPedidoSelecionado();
 
-    // Recupera o número original do pedido
-    const numeroSalvo = localStorage.getItem('numeroPedido');
-
-    if (numeroSalvo) {
-      this.numeroPedido = Number(numeroSalvo);
+    if (!pedido) {
+      console.log('Nenhum pedido selecionado.');
+      return;
     }
 
-    console.log('Produtos do pedido:', this.carrinhoService.pedidoFinalizado);
+    // Recupera o número do pedido
+    this.numeroPedido = pedido.numero;
 
-    const unidadeSalva = localStorage.getItem('unidadeSelecionada') || '';
+    // Recupera os produtos do pedido
+    this.carrinhoService.pedidoFinalizado = pedido.produtos;
+
+    // Recupera a data
+    this.dataPedido = new Date(pedido.data);
+
+    // Recupera o tipo de recebimento
+    this.tipoEntrega = pedido.tipoEntrega.toLowerCase();
+
+    // Recupera o frete
+    this.frete = pedido.frete;
+
+    // Recupera o total
+    this.totalPedido = pedido.total;
+
+    // Recupera os dados de entrega
+    this.dadosEntrega = pedido.dadosEntrega || {};
+
+    // Recupera a unidade selecionada
+    const unidadeSalva = pedido.unidadeSelecionada || '';
 
     const unidade = this.unidades[unidadeSalva];
 
     if (unidade) {
       this.unidadeSelecionada = unidade.nome;
       this.enderecoUnidade = unidade.endereco;
-    }
-
-    // Recupera a data original do pedido salva no LocalStorage
-    const dataSalva = localStorage.getItem('dataPedido');
-
-    if (dataSalva) {
-      this.dataPedido = new Date(dataSalva);
-    }
-
-    // Recupera o tipo de recebimento
-    this.tipoEntrega = (
-      localStorage.getItem('tipoEntrega') || ''
-    ).toLowerCase();
-
-    // Recupera o frete
-    this.frete = Number(localStorage.getItem('fretePedido') || 0);
-
-    // Recupera o total da compra
-    const totalSalvo = localStorage.getItem('totalPedido');
-
-    if (totalSalvo !== null) {
-      this.totalPedido = Number(totalSalvo);
     } else {
-      // Calcula o total caso ainda não exista valor salvo
-      const subtotal = this.carrinhoService.pedidoFinalizado.reduce(
-        (total, produto) => total + produto.preco * produto.quantidade,
-        0,
-      );
-
-      this.totalPedido = subtotal + this.frete;
+      this.unidadeSelecionada = unidadeSalva;
+      this.enderecoUnidade = '';
     }
 
-    // Recupera os dados de entrega
-    const dadosSalvos: string | null = localStorage.getItem('dadosEntrega');
+    console.log('Pedido selecionado:', pedido);
 
-    if (dadosSalvos) {
-      this.dadosEntrega = JSON.parse(dadosSalvos);
-    }
+    console.log(
+      'Produtos do pedido:',
+      this.carrinhoService.pedidoFinalizado
+    );
   }
 
   // Método responsável por calcular o horário de uma etapa do pedido
