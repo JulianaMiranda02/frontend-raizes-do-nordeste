@@ -23,6 +23,8 @@ export class AcompanharPedidoComponent implements OnInit {
 
   totalPedido: number = 0; // Total da compra
 
+  formaPagamento: string = '';
+
   // Dados das unidades
   unidades: any = {
     recife: {
@@ -51,6 +53,8 @@ export class AcompanharPedidoComponent implements OnInit {
       console.log('Nenhum pedido selecionado.');
       return;
     }
+
+    this.formaPagamento = localStorage.getItem('formaPagamento') || 'receber';
 
     // Recupera o número do pedido
     this.numeroPedido = pedido.numero;
@@ -107,7 +111,6 @@ export class AcompanharPedidoComponent implements OnInit {
     return horario;
   }
 
-  //Pensar futuramente :armazenar vários pedidos diferentes, precisa salvar o número junto com cada pedido p
 }
-// arrumar menu mobile ao clicar meus pedidos não funciona
+
 // incluir funcionalidade ver meus pontos

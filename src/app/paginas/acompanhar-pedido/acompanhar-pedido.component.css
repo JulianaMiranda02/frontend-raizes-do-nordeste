@@ -223,12 +223,12 @@ mat-icon {
   border-top: 1px solid #ddd;
 }
 
-.linha-resumo{
+.linha-resumo {
   font-size: 14px;
   color: #555;
 }
 
-.linha-resumo.total{
+.linha-resumo.total {
   font-size: 14px;
   font-weight: bold;
   color: #222;
@@ -245,6 +245,49 @@ mat-icon {
   font-size: 18px;
   font-weight: bold;
   margin-bottom: 20px;
+}
+
+/* AVISO DE PAGAMENTO */
+.aviso-pagamento {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+
+  padding: 10px;
+  margin: 15px 0;
+
+  background: #fff3cd;
+  border: 1px solid #ffe08a;
+  border-radius: 8px;
+  color: #856404;
+}
+
+.aviso-pagamento mat-icon {
+  font-size: 21px;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.texto-aviso {
+  flex: 1;
+  min-width: 0;
+}
+
+.texto-aviso strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.texto-aviso p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
 }
 
 /* Desktop */
@@ -300,9 +343,18 @@ mat-icon {
     border-top: unset;
   }
 
-  .status-pedido{
+  .status-pedido {
     border-bottom: unset;
   }
 
+  .aviso-pagamento {
+    max-width: 420px;
+    padding: 12px;
+  }
+
+  .texto-aviso strong,
+  .texto-aviso p {
+    font-size: 14px;
+  }
 
 }

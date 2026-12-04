@@ -42,28 +42,36 @@
 
         <div class="etapas">
 
-          <!-- PAGAMENTO APROVADO -->
-          <div class="linha-pagamento">
-            <div class="etapa">
-              <div class="marcador ativo"></div>
-              <div class="informacao">
-                <span>Pagamento aprovado</span>
-                <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
-              </div>
+          <!-- PRIMEIRA ETAPA: PAGAMENTO PELO APP -->
+          <div class="etapa" *ngIf="formaPagamento === 'app'">
+            <div class="marcador ativo"></div>
+            <div class="informacao">
+              <span>Pagamento aprovado</span>
+              <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
             </div>
           </div>
 
-          <!-- PEDIDO CONFIRMADO -->
+          <!-- PRIMEIRA ETAPA: PAGAMENTO AO RECEBER -->
+          <div class="etapa" *ngIf="formaPagamento === 'receber'">
+            <div class="marcador ativo"></div>
+            <div class="informacao">
+              <span>Pedido confirmado</span>
+              <small>{{ horarioEtapa(0) | date:'HH:mm' }}</small>
+            </div>
+          </div>
+
+          <!-- SEGUNDA ETAPA -->
           <div class="etapa">
             <div class="marcador"></div>
             <div class="informacao">
-              <span>Pedido confirmado</span>
+              <span *ngIf="formaPagamento === 'app'">Pedido confirmado</span>
+              <span *ngIf="formaPagamento === 'receber'">Em preparação</span>
               <small>{{ horarioEtapa(1) | date:'HH:mm' }}</small>
             </div>
           </div>
 
-          <!-- EM PREPARAÇÃO -->
-          <div class="etapa">
+          <!-- TERCEIRA ETAPA -->
+          <div class="etapa" *ngIf="formaPagamento === 'app'">
             <div class="marcador"></div>
             <div class="informacao">
               <span>Em preparação</span>
@@ -102,11 +110,25 @@
                 <small>{{ horarioEtapa(30) | date:'HH:mm' }}</small>
               </div>
             </div>
-
           </ng-container>
 
         </div>
 
+        <!-- OBSERVAÇÃO DE PAGAMENTO -->
+        <div class="aviso-pagamento" *ngIf="formaPagamento === 'receber'">
+
+          <mat-icon>info</mat-icon>
+
+          <div class="texto-aviso">
+            <strong>Atenção: pagamento pendente!</strong>
+
+            <p>
+              Realize o pagamento ao receber o pedido
+              ou retirar na unidade.
+            </p>
+          </div>
+
+        </div>
       </div>
 
       <div class="secao-produtos">

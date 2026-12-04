@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { Produto } from '../models/produto';
 
@@ -19,7 +18,6 @@ export interface Pedido {
   providedIn: 'root',
 })
 export class CarrinhoService {
-
   constructor() {}
 
   // Lista de produtos do carrinho
@@ -50,9 +48,8 @@ export class CarrinhoService {
   // Calcula o subtotal
   get subtotal(): number {
     return this.carrinho.reduce(
-      (total, produto) =>
-        total + produto.preco * produto.quantidade,
-      0
+      (total, produto) => total + produto.preco * produto.quantidade,
+      0,
     );
   }
 
@@ -60,7 +57,7 @@ export class CarrinhoService {
   get quantidadeItens(): number {
     return this.carrinho.reduce(
       (total, produto) => total + produto.quantidade,
-      0
+      0,
     );
   }
 
@@ -76,32 +73,47 @@ export class CarrinhoService {
     this.tipoEntrega = '';
   }
 
+  // Agrupa produtos repetidos
+  agruparProdutos(produtos: Produto[]): Produto[] {
+    const produtosAgrupados: Produto[] = [];
+
+    produtos.forEach((produto) => {
+      const existente = produtosAgrupados.find(
+        (item) => item.id === produto.id,
+      );
+
+      if (existente) {
+        existente.quantidade += produto.quantidade;
+      } else {
+        produtosAgrupados.push({
+          ...produto,
+        });
+      }
+    });
+
+    return produtosAgrupados;
+  }
+
   // Finaliza e salva um pedido
   salvarPedido(): Pedido | null {
-
     if (this.carrinho.length === 0) {
       console.log('Carrinho vazio. Não foi possível finalizar.');
       return null;
     }
 
-    // Copia os produtos do carrinho
-    const produtos = this.carrinho.map(produto => ({
-      ...produto
-    }));
+    // Copia os produtos sem duplicação
+    const produtos = this.agruparProdutos(this.carrinho);
 
     const subtotal = produtos.reduce(
-      (total, produto) =>
-        total + produto.preco * produto.quantidade,
-      0
+      (total, produto) => total + produto.preco * produto.quantidade,
+      0,
     );
 
     this.frete = this.tipoEntrega === 'entrega' ? 10 : 0;
 
     const totalPedido = subtotal + this.frete;
 
-    const numeroPedido = Math.floor(
-      Math.random() * 900000
-    ) + 100000;
+    const numeroPedido = Math.floor(100 + Math.random() * 900);
 
     const dataPedido = new Date().toISOString();
 
@@ -115,23 +127,18 @@ export class CarrinhoService {
       total: totalPedido,
       tipoEntrega: this.tipoEntrega,
       unidadeSelecionada: this.unidadeSelecionada,
-      dadosEntrega: JSON.parse(
-        localStorage.getItem('dadosEntrega') || '{}'
-      )
+      dadosEntrega: JSON.parse(localStorage.getItem('dadosEntrega') || '{}'),
     };
 
     // Recupera o histórico de pedidos
     const historico: Pedido[] = JSON.parse(
-      localStorage.getItem('meusPedidos') || '[]'
+      localStorage.getItem('meusPedidos') || '[]',
     );
 
     // Adiciona sem apagar os pedidos anteriores
     historico.unshift(novoPedido);
 
-    localStorage.setItem(
-      'meusPedidos',
-      JSON.stringify(historico)
-    );
+    localStorage.setItem('meusPedidos', JSON.stringify(historico));
 
     // Seleciona o pedido recém-finalizado
     this.selecionarPedido(numeroPedido);
@@ -139,39 +146,28 @@ export class CarrinhoService {
     // Mantém compatibilidade com o código antigo
     this.pedidoFinalizado = produtos;
 
-    localStorage.setItem(
-      'pedidoFinalizado',
-      JSON.stringify(produtos)
-    );
+    localStorage.setItem('pedidoFinalizado', JSON.stringify(produtos));
 
     localStorage.setItem('dataPedido', dataPedido);
     localStorage.setItem('numeroPedido', numeroPedido.toString());
     localStorage.setItem('tipoEntrega', this.tipoEntrega);
     localStorage.setItem('fretePedido', this.frete.toString());
     localStorage.setItem('totalPedido', totalPedido.toString());
-    localStorage.setItem(
-      'unidadeSelecionada',
-      this.unidadeSelecionada
-    );
+    localStorage.setItem('unidadeSelecionada', this.unidadeSelecionada);
 
     return novoPedido;
   }
 
   // Recupera todos os pedidos
   listarPedidos(): Pedido[] {
-    return JSON.parse(
-      localStorage.getItem('meusPedidos') || '[]'
-    );
+    return JSON.parse(localStorage.getItem('meusPedidos') || '[]');
   }
 
   // Seleciona um pedido específico pelo número
   selecionarPedido(numero: number): Pedido | null {
-
     const historico = this.listarPedidos();
 
-    const pedido = historico.find(
-      p => p.numero === numero
-    );
+    const pedido = historico.find((p) => p.numero === numero);
 
     if (!pedido) {
       return null;
@@ -179,20 +175,14 @@ export class CarrinhoService {
 
     this.pedidoSelecionado = pedido;
 
-    localStorage.setItem(
-      'pedidoSelecionado',
-      JSON.stringify(pedido)
-    );
+    localStorage.setItem('pedidoSelecionado', JSON.stringify(pedido));
 
     return pedido;
   }
 
   // Recupera o pedido selecionado
   carregarPedidoSelecionado(): Pedido | null {
-
-    const pedidoSalvo = localStorage.getItem(
-      'pedidoSelecionado'
-    );
+    const pedidoSalvo = localStorage.getItem('pedidoSelecionado');
 
     if (!pedidoSalvo) {
       return null;
@@ -200,15 +190,13 @@ export class CarrinhoService {
 
     this.pedidoSelecionado = JSON.parse(pedidoSalvo);
 
-    this.pedidoFinalizado =
-      this.pedidoSelecionado?.produtos || [];
+    this.pedidoFinalizado = this.pedidoSelecionado?.produtos || [];
 
     return this.pedidoSelecionado;
   }
 
   // Carrega os produtos para compatibilidade com a tela antiga
   carregarPedido(): void {
-
     const pedido = this.carregarPedidoSelecionado();
 
     if (pedido) {
@@ -216,9 +204,7 @@ export class CarrinhoService {
       return;
     }
 
-    const pedidoSalvo = localStorage.getItem(
-      'pedidoFinalizado'
-    );
+    const pedidoSalvo = localStorage.getItem('pedidoFinalizado');
 
     if (pedidoSalvo) {
       this.pedidoFinalizado = JSON.parse(pedidoSalvo);
