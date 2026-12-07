@@ -23,13 +23,18 @@
   margin-bottom: 10px;
 }
 
-
-.cards{
+.cards {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Todos os cards */
+.cards mat-card {
+  width: 100%;
+  min-height: 200px;
+  box-sizing: border-box;
+}
 
 /* Desktop */
 @media (min-width: 768px) {
@@ -41,19 +46,21 @@
     display: block;
   }
 
-.linha-pedido{
+  .linha-pedido {
     font-size: 18px;
-}
+  }
 
+  .cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 
-.cards{
-  flex-direction: row;
-  flex-wrap: wrap;
-}
+  .container {
+    padding: 40px;
+  }
 
-.container{
-  padding: 40px;
-}
-
-  
+  .cards mat-card {
+    width: 300px;
+    height: 220px;
+  }
 }
