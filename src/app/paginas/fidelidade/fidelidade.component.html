@@ -13,16 +13,22 @@
     </div>
 
     <div class="cards">
-       <mat-card>
+        <mat-card>
             <mat-card-header>
                 <mat-card-title>10% de Desconto</mat-card-title>
                 <mat-card-subtitle>Na padaria</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-                <p></p>
                 <div>
-                    <p>Válido para bolos, pães e tortas.</p>
-                    <p class="codigo-cupom">J1325AD</p>
+                    <p class="descricao-do-conteudo">Válido para bolos, pães e tortas.</p>
+                    <div class="cupom">
+                        <p class="codigo-cupom">J1325AD</p>
+                    <button class="btn-copiar" mat-icon-button aria-label="Copiar cupom"
+                            (click)="copiarCupom('G1125AP')">
+                            <mat-icon>content_copy</mat-icon>
+                        </button>
+                    </div>
+
                     <p class="pontos">700 pts</p>
                 </div>
             </mat-card-content>
@@ -30,15 +36,22 @@
 
         <mat-card>
             <mat-card-header>
-                <mat-card-title>10% de Desconto</mat-card-title>
+                <mat-card-title>15% de Desconto</mat-card-title>
                 <mat-card-subtitle>Em todos os lanches</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-                <p></p>
                 <div>
-                    <p>Aproveite em nossas opções de tapiocas.</p>
+                    <p class="descricao-do-conteudo">Aproveite em nossas opções.</p>
+
+                    <div class="cupom">
                     <p class="codigo-cupom">G1125AP</p>
-                    <p class="pontos">700 pts</p>
+                    <button class="btn-copiar" mat-icon-button aria-label="Copiar cupom"
+                            (click)="copiarCupom('G1125AP')">
+                            <mat-icon>content_copy</mat-icon>
+                        </button>
+                    </div>
+
+                    <p class="pontos">900 pts</p>
                 </div>
             </mat-card-content>
         </mat-card>
@@ -49,31 +62,47 @@
                 <mat-card-subtitle>Na entrega</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-                <p></p>
                 <div>
-                    <p>Receba seu pedido sem pagar frete.</p>
-                    <p class="codigo-cupom">F4525AK</p>
+                    <p class="descricao-do-conteudo">Receba seu pedido sem pagar frete.</p>
+
+                    <div class="cupom">
+                        <p class="codigo-cupom">F4525AK</p>
+                        <button class="btn-copiar" mat-icon-button aria-label="Copiar cupom"
+                            (click)="copiarCupom('F4525AK')">
+                            <mat-icon>content_copy</mat-icon>
+                        </button>
+                    </div>
+
                     <p class="pontos">1000 pts</p>
                 </div>
             </mat-card-content>
         </mat-card>
 
-<mat-card>
+        <mat-card>
             <mat-card-header>
                 <mat-card-title>5% de Desconto</mat-card-title>
                 <mat-card-subtitle>Na padaria</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-                <p></p>
                 <div>
-                    <p>Válido para bebidas.</p>
-                    <p class="codigo-cupom">U1315HD</p>
+                    <p class="descricao-do-conteudo">Válido para bebidas.</p>
+
+                    <div class="cupom">
+                        <p class="codigo-cupom">U1315HD</p>
+                        <button class="btn-copiar" mat-icon-button aria-label="Copiar cupom"
+                            (click)="copiarCupom('U1315HD')">
+                            <mat-icon>content_copy</mat-icon>
+                        </button>
+                    </div>
+
                     <p class="pontos">300 pts</p>
                 </div>
             </mat-card-content>
         </mat-card>
 
-        
+
     </div>
 
 </div>
+
+<!-- fazer parte de adicionar um botão com ícone de copiar ao lado do código do cupom. -->
