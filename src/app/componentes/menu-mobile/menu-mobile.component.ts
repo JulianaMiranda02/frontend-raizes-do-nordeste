@@ -40,7 +40,8 @@ export class MenuMobileComponent {
       this.router.url === '/selecao-entrega' ||
       this.router.url === '/selecionar-pagamento' ||
       this.router.url === '/acompanhar-pedido' ||
-      this.router.url === '/meus-pedidos' 
+      this.router.url === '/meus-pedidos' ||
+      this.router.url === '/fidelidade' 
     );
   }
 

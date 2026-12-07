@@ -7,6 +7,34 @@
   display: none;
 }
 
+.container {
+  padding: 15px;
+  width: 100%;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Todos os cards */
+.cards mat-card {
+  width: 100%;
+  min-height: 200px;
+  box-sizing: border-box;
+}
+
+.pontos{
+  font-size: 20px;
+  color: #4758B8;
+}
+
+.codigo-cupom{
+font-weight: 500;
+font-size: 16px;
+}
+
 /* Desktop */
 @media (min-width: 768px) {
   .menu-mobile {
@@ -16,4 +44,20 @@
   .menu-desktop {
     display: block;
   }
+
+  .container {
+    padding: 40px;
+  }
+
+  .cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+   .cards mat-card {
+    width: 300px;
+    height: 220px;
+  }
+
+ 
 }
