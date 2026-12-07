@@ -25,6 +25,8 @@ export class AcompanharPedidoComponent implements OnInit {
 
   formaPagamento: string = '';
 
+  etapasPedido: string[] = [];
+
   // Dados das unidades
   unidades: any = {
     recife: {
@@ -46,8 +48,7 @@ export class AcompanharPedidoComponent implements OnInit {
 
   ngOnInit(): void {
     // Recupera o pedido selecionado
-    const pedido =
-      this.carrinhoService.carregarPedidoSelecionado();
+    const pedido = this.carrinhoService.carregarPedidoSelecionado();
 
     if (!pedido) {
       console.log('Nenhum pedido selecionado.');
@@ -67,6 +68,8 @@ export class AcompanharPedidoComponent implements OnInit {
 
     // Recupera o tipo de recebimento
     this.tipoEntrega = pedido.tipoEntrega.toLowerCase();
+
+    this.definirEtapas();
 
     // Recupera o frete
     this.frete = pedido.frete;
@@ -92,10 +95,7 @@ export class AcompanharPedidoComponent implements OnInit {
 
     console.log('Pedido selecionado:', pedido);
 
-    console.log(
-      'Produtos do pedido:',
-      this.carrinhoService.pedidoFinalizado
-    );
+    console.log('Produtos do pedido:', this.carrinhoService.pedidoFinalizado);
   }
 
   // Método responsável por calcular o horário de uma etapa do pedido
@@ -111,6 +111,24 @@ export class AcompanharPedidoComponent implements OnInit {
     return horario;
   }
 
+  definirEtapas(): void {
+    if (this.tipoEntrega === 'entrega') {
+      this.etapasPedido = [
+        'Pedido confirmado',
+        'Em preparação',
+        'Pronto para entrega',
+        'Saiu para entrega',
+        'Entregue',
+      ];
+    } else {
+      this.etapasPedido = [
+        'Pedido confirmado',
+        'Em preparação',
+        'Pronto para retirada',
+        'Retirado',
+      ];
+    }
+  }
 }
 
 // incluir funcionalidade ver meus pontos

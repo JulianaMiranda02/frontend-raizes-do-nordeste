@@ -155,6 +155,8 @@ export class CarrinhoService {
     localStorage.setItem('totalPedido', totalPedido.toString());
     localStorage.setItem('unidadeSelecionada', this.unidadeSelecionada);
 
+    // Limpa o carrinho depois de salvar o pedido
+    this.limparCarrinho();
     return novoPedido;
   }
 
