@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { CarrinhoService } from 'src/app/services/carrinho.service';
 
 @Component({
@@ -27,6 +28,7 @@ export class AcompanharPedidoComponent implements OnInit {
 
   etapasPedido: string[] = [];
 
+
   // Dados das unidades
   unidades: any = {
     recife: {
@@ -44,7 +46,10 @@ export class AcompanharPedidoComponent implements OnInit {
     },
   };
 
-  constructor(public carrinhoService: CarrinhoService) {}
+  constructor(
+    public carrinhoService: CarrinhoService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     // Recupera o pedido selecionado
@@ -96,6 +101,8 @@ export class AcompanharPedidoComponent implements OnInit {
     console.log('Pedido selecionado:', pedido);
 
     console.log('Produtos do pedido:', this.carrinhoService.pedidoFinalizado);
+
+
   }
 
   // Método responsável por calcular o horário de uma etapa do pedido
@@ -129,6 +136,9 @@ export class AcompanharPedidoComponent implements OnInit {
       ];
     }
   }
-}
 
-// incluir funcionalidade ver meus pontos
+  verPontos() {
+    this.router.navigate(['/fidelidade']);
+  }
+  
+}

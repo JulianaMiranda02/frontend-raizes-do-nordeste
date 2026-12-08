@@ -140,6 +140,9 @@ export class CarrinhoService {
 
     localStorage.setItem('meusPedidos', JSON.stringify(historico));
 
+    // Concede 100 pontos pelo novo pedido
+    this.adicionarPontos(numeroPedido, dataPedido);
+
     // Seleciona o pedido recém-finalizado
     this.selecionarPedido(numeroPedido);
 
@@ -211,5 +214,34 @@ export class CarrinhoService {
     if (pedidoSalvo) {
       this.pedidoFinalizado = JSON.parse(pedidoSalvo);
     }
+  }
+
+  // Adiciona 100 pontos por novo pedido
+  private adicionarPontos(numero: number, data: string): void {
+    // Identifica exclusivamente este pedido
+    const identificador = `${numero}-${data}`;
+
+    // Recupera os pedidos que já receberam pontos
+    const pedidosPontuados: string[] = JSON.parse(
+      localStorage.getItem('pedidosPontuados') || '[]',
+    );
+
+    // Impede pontuação duplicada
+    if (pedidosPontuados.includes(identificador)) {
+      return;
+    }
+
+    // Recupera o saldo atual
+    const pontosAtuais = Number(localStorage.getItem('pontosFidelidade')) || 0;
+
+    // Adiciona 100 pontos
+    const novoSaldo = pontosAtuais + 100;
+
+    localStorage.setItem('pontosFidelidade', novoSaldo.toString());
+
+    // Registra o pedido pontuado
+    pedidosPontuados.push(identificador);
+
+    localStorage.setItem('pedidosPontuados', JSON.stringify(pedidosPontuados));
   }
 }
