@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Confirmar pedido</h2>
+
+<mat-dialog-content>
+    <p>Deseja realmente confirmar seu pedido?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+    <button mat-raised-button color="primary" (click)="confirmar()">
+        Sim
+    </button>
+
+    <button mat-button (click)="naoConfirmar()">
+        Não
+    </button>
+
+</mat-dialog-actions>
