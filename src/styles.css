@@ -23,3 +23,22 @@ a:visited {
   padding: 0;
   box-sizing: border-box;
 }
+
+.mensagem-sucesso {
+  --mdc-snackbar-container-color: #2e7d32;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+.mensagem-sucesso {
+  --mdc-snackbar-container-color: #2e7d32;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+.mensagem-sucesso .mat-mdc-snack-bar-action {
+  color: #ffffff !important;
+}
+
+
+

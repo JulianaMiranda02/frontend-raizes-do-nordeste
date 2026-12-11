@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ProdutosService } from '../../services/produtos.service';
 import { Produto } from 'src/app/models/produto';
 import { CarrinhoService } from 'src/app/services/carrinho.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-cardapio',
@@ -19,12 +20,12 @@ export class CardapioComponent implements OnInit {
   constructor(
     private produtosService: ProdutosService,
     private carrinhoService: CarrinhoService,
+    private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
     this.produtosService.listarProdutos().subscribe({
       next: (dados) => {
-      
         this.produtos = dados;
         this.produtos_filtro = dados;
         this.carregando = false;
@@ -66,6 +67,18 @@ export class CardapioComponent implements OnInit {
       link_imagem: link_imagem,
       quantidade: 1,
     });
+
+// Mostra a mensagem de produto adicionado ao carrinho para o usuário 
+    this.snackBar.open(
+    'Produto adicionado ao carrinho !',
+    'Fechar',
+    {
+      duration: 2000,
+      horizontalPosition: 'center',
+      verticalPosition: 'bottom',
+       panelClass: ['mensagem-sucesso']
+    }
+  );
 
     //  TESTE PARA VER APARECE NO CARRINHO
     console.log('Produtos no carrinho:', this.carrinhoService.carrinho);

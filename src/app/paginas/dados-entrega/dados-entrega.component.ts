@@ -22,12 +22,16 @@ export class DadosEntregaComponent {
     private snackBar: MatSnackBar,
   ) {}
 
+  cepTentado = false;
+  cepConsultadoValido = false;
+
   consultarCep() {
     // Remove caracteres que não são números
     const cepLimpo = this.cep.replace(/\D/g, '');
 
     // Verifica se possui 8 números
     if (cepLimpo.length !== 8) {
+      this.cepConsultadoValido = false;
       return;
     }
 
@@ -35,9 +39,11 @@ export class DadosEntregaComponent {
     this.http.get<any>(`https://viacep.com.br/ws/${cepLimpo}/json/`).subscribe({
       next: (dados) => {
         if (dados.erro) {
+          this.cepConsultadoValido = false;
           alert('CEP não encontrado!');
           return;
         }
+        this.cepConsultadoValido = true;
 
         // Preenche os campos automaticamente
         this.logradouro = dados.logradouro;
@@ -47,6 +53,7 @@ export class DadosEntregaComponent {
       },
 
       error: () => {
+        this.cepConsultadoValido = false;
         alert('Erro ao consultar o CEP!');
       },
     });
@@ -77,9 +84,10 @@ export class DadosEntregaComponent {
   // Verifica se todos os campos foram preenchidos
   get formularioValido(): boolean {
     return (
-      this.cep.trim().length > 0 &&
+      this.cep.replace(/\D/g, '').length === 8 &&
+      this.cepConsultadoValido &&
       this.logradouro.trim().length > 0 &&
-      this.numero.trim().length > 0 &&
+      this.numeroValido &&
       this.bairro.trim().length > 0 &&
       this.cidade.trim().length > 0 &&
       this.estado.trim().length > 0 &&
@@ -115,18 +123,25 @@ export class DadosEntregaComponent {
   }
 
   formatarCep(): void {
+    // Remove tudo que não for número
+    let valor = this.cep.replace(/\D/g, '');
 
-  // Remove tudo que não for número
-  let valor = this.cep.replace(/\D/g, '');
+    // Limita a 8 números
+    valor = valor.substring(0, 8);
 
-  // Limita a 8 números
-  valor = valor.substring(0, 8);
+    // Adiciona o hífen depois dos 5 primeiros números
+    if (valor.length > 5) {
+      valor = valor.replace(/^(\d{5})(\d{1,3})$/, '$1-$2');
+    }
 
-  // Adiciona o hífen depois dos 5 primeiros números
-  if (valor.length > 5) {
-    valor = valor.replace(/^(\d{5})(\d{1,3})$/, '$1-$2');
+    this.cep = valor;
+
+    // Exige uma nova consulta quando o CEP for alterado
+    this.cepConsultadoValido = false;
   }
-
-  this.cep = valor;
-}
+  // Validação do numero da casa
+  numeroTentado = false;
+  get numeroValido(): boolean {
+    return /^\d+$/.test(this.numero.trim());
+  }
 }

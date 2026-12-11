@@ -19,7 +19,11 @@
     <!-- Número -->
     <mat-form-field appearance="fill">
         <mat-label>Número</mat-label>
-        <input matInput [(ngModel)]="numero">
+        <input matInput type="text" inputmode="numeric" [(ngModel)]="numero" (blur)="numeroTentado = true">
+
+        <mat-hint *ngIf="numeroTentado && !numeroValido" class="mensagem-erro">
+            Informe somente números.
+        </mat-hint>
     </mat-form-field>
 
     <!-- Bairro -->
@@ -74,7 +78,12 @@
     <!-- CEP -->
     <mat-form-field appearance="fill">
         <mat-label>CEP</mat-label>
-        <input matInput placeholder="00000-000" maxlength="9" [(ngModel)]="cep" (input)="formatarCep()" (blur)="consultarCep()">
+        <input matInput placeholder="00000-000" maxlength="9" [(ngModel)]="cep" (input)="formatarCep()"
+            (blur)="cepTentado = true; consultarCep()">
+
+        <mat-hint *ngIf="cepTentado && cep.replace('-', '').length !== 8" class="mensagem-erro">
+            Informe um CEP com 8 números.
+        </mat-hint>
     </mat-form-field>
 
     <!-- Telefone -->
@@ -86,6 +95,7 @@
     </mat-form-field>
 
     <div class="acoes-entrega">
-        <button mat-raised-button color="primary" class="btn-continuar" [disabled]="!formularioValido" (click)="continuar()">Continuar</button>
+        <button mat-raised-button color="primary" class="btn-continuar" [disabled]="!formularioValido"
+            (click)="continuar()">Continuar</button>
     </div>
 </div>

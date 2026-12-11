@@ -4,6 +4,7 @@
   flex-direction: column;
   padding: 15px;
   width: 100%;
+  gap: 8px;
 }
 
 /* Menus */
@@ -19,6 +20,17 @@
 .btn-continuar {
   margin-top: 15px;
   width: 100%;
+}
+
+.mensagem-erro {
+  color: #d32f2f !important;
+  font-size: 12px;
+}
+
+.mensagem-erro mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Desktop */

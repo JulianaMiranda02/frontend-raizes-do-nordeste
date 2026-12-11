@@ -31,6 +31,8 @@ import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanha
 import { FidelidadeComponent } from './paginas/fidelidade/fidelidade.component';
 import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.component';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { ConfirmarPedidoDialogComponent } from './paginas/confirmar-pedido-dialog/confirmar-pedido-dialog.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 
 @NgModule({
@@ -49,6 +51,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     AcompanharPedidoComponent,
     FidelidadeComponent,
     MeusPedidosComponent,
+    ConfirmarPedidoDialogComponent,
   ],
   imports: [
     BrowserModule,
@@ -70,6 +73,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
     MatSnackBarModule,
     MatRadioModule,
     MatButtonToggleModule,
+    MatDialogModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
