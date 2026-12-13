@@ -36,9 +36,7 @@
                 <!-- Cupom ainda não resgatado -->
                 <div *ngIf="!cupom.resgatado">
 
-                    <button mat-raised-button
-                        color="primary"
-                        (click)="resgatarCupom(cupom)"
+                    <button mat-raised-button color="primary" (click)="resgatarCupom(cupom)"
                         [disabled]="!temPontosSuficientes(cupom)">
 
                         Resgatar cupom
@@ -56,9 +54,7 @@
                             {{ cupom.codigo }}
                         </p>
 
-                        <button class="btn-copiar"
-                            mat-icon-button
-                            aria-label="Copiar cupom"
+                        <button class="btn-copiar" mat-icon-button aria-label="Copiar cupom"
                             (click)="copiarCupom(cupom.codigo)">
 
                             <mat-icon>content_copy</mat-icon>

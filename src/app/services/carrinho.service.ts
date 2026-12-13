@@ -8,6 +8,8 @@ export interface Pedido {
   produtos: Produto[];
   subtotal: number;
   frete: number;
+  desconto: number;
+  codigoCupom: string;
   total: number;
   tipoEntrega: string;
   unidadeSelecionada: string;
@@ -33,6 +35,34 @@ export class CarrinhoService {
 
   // Pedido que será acompanhado
   pedidoSelecionado: Pedido | null = null;
+
+  // Dados do cupom aplicado
+  codigoCupomAplicado: string = '';
+  valorDesconto: number = 0;
+  categoriaCupom: string = '';
+
+  // Aplica desconto com cupom
+  aplicarDescontoCupom(
+    codigo: string,
+    categoria: string,
+    desconto: number,
+  ): void {
+    this.codigoCupomAplicado = codigo;
+    this.categoriaCupom = categoria;
+    this.valorDesconto = Math.min(Math.max(0, desconto), this.total);
+  }
+
+  // Cálculo do total com desconto
+  get totalComDesconto(): number {
+    return Math.max(0, this.total - this.valorDesconto);
+  }
+
+  // Remove o desconto
+  removerDescontoCupom(): void {
+    this.codigoCupomAplicado = '';
+    this.categoriaCupom = '';
+    this.valorDesconto = 0;
+  }
 
   // Define o tipo de recebimento e atualiza o frete
   definirEntrega(tipo: string): void {
@@ -71,6 +101,7 @@ export class CarrinhoService {
     this.carrinho = [];
     this.frete = 0;
     this.tipoEntrega = '';
+    this.removerDescontoCupom();
   }
 
   // Agrupa produtos repetidos
@@ -111,7 +142,11 @@ export class CarrinhoService {
 
     this.frete = this.tipoEntrega === 'entrega' ? 10 : 0;
 
-    const totalPedido = subtotal + this.frete;
+    // Guarda os dados do cupom antes de limpar o carrinho
+    const codigoCupom = this.codigoCupomAplicado;
+    const desconto = Math.min(this.valorDesconto, subtotal + this.frete);
+
+    const totalPedido = Math.max(0, subtotal + this.frete - desconto);
 
     const numeroPedido = Math.floor(100 + Math.random() * 900);
 
@@ -124,6 +159,8 @@ export class CarrinhoService {
       produtos: produtos,
       subtotal: subtotal,
       frete: this.frete,
+      desconto: desconto,
+      codigoCupom: codigoCupom,
       total: totalPedido,
       tipoEntrega: this.tipoEntrega,
       unidadeSelecionada: this.unidadeSelecionada,
@@ -139,6 +176,23 @@ export class CarrinhoService {
     historico.unshift(novoPedido);
 
     localStorage.setItem('meusPedidos', JSON.stringify(historico));
+
+    // Marca o cupom como utilizado somente após salvar o pedido
+    if (codigoCupom) {
+      const cupons = JSON.parse(
+        localStorage.getItem('cuponsFidelidade') || '[]',
+      );
+
+      const cupom = cupons.find(
+        (item: any) => item.codigo.toUpperCase() === codigoCupom.toUpperCase(),
+      );
+
+      if (cupom) {
+        cupom.utilizado = true;
+
+        localStorage.setItem('cuponsFidelidade', JSON.stringify(cupons));
+      }
+    }
 
     // Concede 100 pontos pelo novo pedido
     this.adicionarPontos(numeroPedido, dataPedido);

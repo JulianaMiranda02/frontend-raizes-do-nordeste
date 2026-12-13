@@ -25,14 +25,14 @@
   box-sizing: border-box;
 }
 
-.pontos{
+.pontos {
   font-size: 20px;
-  color: #4758B8;
+  color: #4758b8;
 }
 
-.codigo-cupom{
-font-weight: 500;
-font-size: 16px;
+.codigo-cupom {
+  font-weight: 500;
+  font-size: 16px;
 }
 
 .cupom {
@@ -48,12 +48,11 @@ font-size: 16px;
   margin: 0;
 }
 
-.btn-copiar{
-   color: #555;
-   
+.btn-copiar {
+  color: #555;
 }
 
-.descricao-do-conteudo{
+.descricao-do-conteudo {
   padding-top: 10px;
 }
 
@@ -80,10 +79,8 @@ font-size: 16px;
     flex-wrap: wrap;
   }
 
-   .cards mat-card {
+  .cards mat-card {
     width: 300px;
     height: 220px;
   }
-
- 
 }

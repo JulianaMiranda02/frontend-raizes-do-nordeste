@@ -5,6 +5,14 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmarPedidoDialogComponent } from '../confirmar-pedido-dialog/confirmar-pedido-dialog.component';
 
+interface Cupom {
+  codigo: string;
+  percentual: number;
+  categoria: string;
+  resgatado: boolean;
+  utilizado: boolean;
+}
+
 @Component({
   selector: 'app-selecionar-pagamento',
   templateUrl: './selecionar-pagamento.component.html',
@@ -13,6 +21,8 @@ import { ConfirmarPedidoDialogComponent } from '../confirmar-pedido-dialog/confi
 export class SelecionarPagamentoComponent {
   codigoCupom: string = '';
   tipoPagar: string = '';
+  mensagemCupom: string = '';
+  cupomAplicado: boolean = false;
 
   constructor(
     public carrinhoService: CarrinhoService,
@@ -20,6 +30,125 @@ export class SelecionarPagamentoComponent {
     private router: Router,
     private dialog: MatDialog,
   ) {}
+
+  // Verifica se o produto pertence à categoria do cupom
+categoriaCompativel(
+  categoriaProduto: string,
+  categoriaCupom: string,
+): boolean {
+
+  const normalizar = (texto: string) =>
+    texto
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+
+  return normalizar(categoriaProduto) === normalizar(categoriaCupom);
+}
+   
+
+  // Exibe mensagens de validação
+  exibirMensagem(mensagem: string, sucesso: boolean): void {
+    this.mensagemCupom = mensagem;
+    this.cupomAplicado = sucesso;
+  }
+
+  // Aplica o cupom de desconto
+  aplicarCupom(): void {
+    if (!this.codigoCupom.trim()) {
+      this.exibirMensagem('Digite o código do cupom.', false);
+      return;
+    }
+
+    if (this.carrinhoService.codigoCupomAplicado) {
+      this.exibirMensagem('Um cupom já foi aplicado nesta compra.', true);
+      return;
+    }
+
+    const cupons: Cupom[] = JSON.parse(
+      localStorage.getItem('cuponsFidelidade') || '[]',
+    );
+
+    const codigoDigitado = this.codigoCupom.trim().toUpperCase();
+
+    const cupom = cupons.find((c) => c.codigo.toUpperCase() === codigoDigitado);
+
+    if (!cupom) {
+      this.exibirMensagem('Cupom inválido.', false);
+      return;
+    }
+
+    if (!cupom.resgatado) {
+      this.exibirMensagem(
+        'Você precisa resgatar este cupom na tela Fidelidade.',
+        false,
+      );
+      return;
+    }
+
+    if (cupom.utilizado) {
+      this.exibirMensagem('Este cupom já foi utilizado.', false);
+      return;
+    }
+
+    // Cupom de frete grátis
+    if (cupom.categoria === 'frete') {
+      if (this.carrinhoService.tipoEntrega !== 'entrega') {
+        this.exibirMensagem(
+          'Este cupom é válido somente para pedidos com entrega.',
+          false,
+        );
+        return;
+      }
+
+      if (this.carrinhoService.frete <= 0) {
+        this.exibirMensagem('Não há frete para aplicar o desconto.', false);
+        return;
+      }
+
+      this.carrinhoService.aplicarDescontoCupom(
+        cupom.codigo,
+        cupom.categoria,
+        this.carrinhoService.frete,
+      );
+
+      this.exibirMensagem('Cupom aplicado! Você ganhou frete grátis.', true);
+      return;
+    }
+
+    // Verifica os produtos compatíveis com o cupom
+    const produtosElegiveis = this.carrinhoService.carrinho.filter((produto) =>
+      this.categoriaCompativel(produto.categoria, cupom.categoria),
+    );
+
+    if (produtosElegiveis.length === 0) {
+      this.exibirMensagem(
+        'Este cupom não é válido para os produtos do seu carrinho.',
+        false,
+      );
+      return;
+    }
+
+    // Calcula o desconto somente sobre os produtos elegíveis
+    const subtotalElegivel = produtosElegiveis.reduce(
+      (total, produto) => total + produto.preco * produto.quantidade,
+      0,
+    );
+
+    const desconto = subtotalElegivel * (cupom.percentual / 100);
+
+    this.carrinhoService.aplicarDescontoCupom(
+      cupom.codigo,
+      cupom.categoria,
+      desconto,
+    );
+
+    this.exibirMensagem(
+      `Cupom aplicado! Você ganhou ${cupom.percentual}% de desconto.`,
+      true,
+    );
+  }
 
   continuar() {
     if (this.tipoPagar === '') {
@@ -52,7 +181,6 @@ export class SelecionarPagamentoComponent {
           // Após salvar o pedido, navega para a página de acompanhar o pedido
           this.router.navigate(['/acompanhar-pedido']);
         }
-
       }
     });
   }

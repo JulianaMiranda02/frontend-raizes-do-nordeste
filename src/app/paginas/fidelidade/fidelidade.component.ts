@@ -26,21 +26,21 @@ export class FidelidadeComponent implements OnInit {
       codigo: 'J1325AD',
       titulo: '10% de Desconto',
       subtitulo: 'Na padaria',
-      descricao: 'Válido para bolos, pães e tortas.',
+      descricao: 'Válido para pães.',
       pontos: 700,
       percentual: 10,
-      categoria: 'bolos-paes-tortas',
+      categoria: 'Pães',
       resgatado: false,
       utilizado: false,
     },
     {
       codigo: 'G1125AP',
       titulo: '15% de Desconto',
-      subtitulo: 'Em todos os lanches',
+      subtitulo: 'Em todas tapiocas',
       descricao: 'Aproveite em nossas opções.',
       pontos: 900,
       percentual: 15,
-      categoria: 'lanches',
+      categoria: 'Tapioca',
       resgatado: false,
       utilizado: false,
     },
@@ -58,11 +58,11 @@ export class FidelidadeComponent implements OnInit {
     {
       codigo: 'U1315HD',
       titulo: '5% de Desconto',
-      subtitulo: 'Na padaria',
+      subtitulo: 'Na nossas bebidas',
       descricao: 'Válido para bebidas.',
       pontos: 300,
       percentual: 5,
-      categoria: 'bebidas',
+      categoria: 'Bebidas',
       resgatado: false,
       utilizado: false,
     },
@@ -96,12 +96,13 @@ export class FidelidadeComponent implements OnInit {
         }
       });
     }
+    // Atualiza as categorias e demais informações dos cupons salvos
+    this.salvarCupons();
   }
 
-
   temPontosSuficientes(cupom: any): boolean {
-  return this.pontos >= cupom.pontos;
-}
+    return this.pontos >= cupom.pontos;
+  }
 
   // Salva os cupons
   salvarCupons(): void {
