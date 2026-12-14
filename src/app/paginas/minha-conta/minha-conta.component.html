@@ -1,0 +1,50 @@
+<h1>Minha conta</h1>
+<p>Gerencie seus dados pessoais e atualize.</p>
+
+<form>
+    <mat-form-field>
+        <mat-label>Nome e sobrenome</mat-label>
+        <input matInput [(ngModel)]="nome" name="nome">
+        <mat-icon matSuffix>edit</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="email" name="email">
+        <mat-icon matSuffix>edit</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Senha</mat-label>
+        <input matInput [(ngModel)]="senha" name="senha" type="password">
+
+        <mat-icon matSuffix>
+            edit
+        </mat-icon>
+
+    </mat-form-field>
+
+    <h3>Preferências</h3>
+
+    <mat-checkbox [(ngModel)]="aceitaPromocoes" name="aceitaPromocoes">
+        Aceito receber promoções e campanhas personalizadas por e-mail.
+    </mat-checkbox>
+
+    <p class="aviso">
+        Você pode alterar essa preferência a qualquer momento.
+    </p>
+
+    <button mat-raised-button color="primary" class="botao-entrar" type="button" (click)="salvarAlteracoes()">
+        Salvar
+    </button>
+
+
+    <button mat-raised-button type="button" class="botao-entrar" (click)="sairDaConta()">
+        Sair da Conta
+    </button>
+
+    <button mat-button type="button" (click)="excluirConta()">
+        Excluir Conta
+    </button>
+
+</form>
