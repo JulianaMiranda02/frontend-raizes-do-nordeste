@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 interface Cupom {
+  id: number;
   codigo: string;
+  codigoBase: string;
   titulo: string;
   subtitulo: string;
   descricao: string;
@@ -23,7 +25,9 @@ export class FidelidadeComponent implements OnInit {
 
   cupons: Cupom[] = [
     {
+      id: 0,
       codigo: 'J1325AD',
+      codigoBase: 'J1325AD',
       titulo: '10% de Desconto',
       subtitulo: 'Na padaria',
       descricao: 'Válido para pães.',
@@ -34,7 +38,9 @@ export class FidelidadeComponent implements OnInit {
       utilizado: false,
     },
     {
+      id: 0,
       codigo: 'G1125AP',
+      codigoBase: 'G1125AP',
       titulo: '15% de Desconto',
       subtitulo: 'Em todas tapiocas',
       descricao: 'Aproveite em nossas opções.',
@@ -45,7 +51,9 @@ export class FidelidadeComponent implements OnInit {
       utilizado: false,
     },
     {
+      id: 0,
       codigo: 'F4525AK',
+      codigoBase: 'F4525AK',
       titulo: 'Frete grátis',
       subtitulo: 'Na entrega',
       descricao: 'Receba seu pedido sem pagar frete.',
@@ -56,7 +64,9 @@ export class FidelidadeComponent implements OnInit {
       utilizado: false,
     },
     {
+      id: 0,
       codigo: 'U1315HD',
+      codigoBase: 'U1315HD',
       titulo: '5% de Desconto',
       subtitulo: 'Na nossas bebidas',
       descricao: 'Válido para bebidas.',
@@ -67,6 +77,9 @@ export class FidelidadeComponent implements OnInit {
       utilizado: false,
     },
   ];
+
+  // Histórico de todos os cupons resgatados
+  cuponsResgatados: Cupom[] = [];
 
   constructor(private snackBar: MatSnackBar) {}
 
@@ -80,24 +93,49 @@ export class FidelidadeComponent implements OnInit {
     this.pontos = Number(localStorage.getItem('pontosFidelidade')) || 0;
   }
 
-  // Recupera os cupons salvos
+  // Recupera o histórico e identifica cupons ainda disponíveis
   carregarCupons(): void {
     const cuponsSalvos = localStorage.getItem('cuponsFidelidade');
 
     if (cuponsSalvos) {
-      const dados: Cupom[] = JSON.parse(cuponsSalvos);
+      const dados: Cupom[] = JSON.parse(cuponsSalvos)
+       .filter((c: Cupom) => c.resgatado);
 
-      this.cupons.forEach((cupom) => {
-        const salvo = dados.find((c) => c.codigo === cupom.codigo);
+      this.cuponsResgatados = dados.map((salvo, indice) => {
+        const base = this.cupons.find(
+          (cupom) =>
+            salvo.codigo === cupom.codigoBase ||
+            salvo.codigo.startsWith(cupom.codigoBase + '-') ||
+            salvo.codigoBase === cupom.codigoBase,
+        );
 
-        if (salvo) {
-          cupom.resgatado = salvo.resgatado;
-          cupom.utilizado = salvo.utilizado;
-        }
+        return {
+          ...salvo,
+          id: salvo.id || indice + 1,
+          codigoBase: salvo.codigoBase || base?.codigoBase || salvo.codigo,
+        };
       });
     }
-    // Atualiza as categorias e demais informações dos cupons salvos
-    this.salvarCupons();
+
+    // Procura um cupom resgatado e ainda não utilizado para cada cartão
+    this.cupons.forEach((cupom) => {
+      cupom.codigo = cupom.codigoBase;
+      cupom.resgatado = false;
+      cupom.utilizado = false;
+
+      const ativo = this.cuponsResgatados
+        .filter(
+          (c) =>
+            c.codigoBase === cupom.codigoBase && c.resgatado && !c.utilizado,
+        )
+        .sort((a, b) => b.id - a.id)[0];
+
+      if (ativo) {
+        cupom.id = ativo.id;
+        cupom.codigo = ativo.codigo;
+        cupom.resgatado = true;
+      }
+    });
   }
 
   temPontosSuficientes(cupom: any): boolean {
@@ -106,12 +144,15 @@ export class FidelidadeComponent implements OnInit {
 
   // Salva os cupons
   salvarCupons(): void {
-    localStorage.setItem('cuponsFidelidade', JSON.stringify(this.cupons));
+    localStorage.setItem(
+      'cuponsFidelidade',
+      JSON.stringify(this.cuponsResgatados),
+    );
   }
 
-  // Resgata o cupom
+  // Resgata um novo cupom com ID sequencial
   resgatarCupom(cupom: Cupom): void {
-    if (cupom.resgatado) {
+    if (cupom.resgatado && !cupom.utilizado) {
       return;
     }
 
@@ -123,13 +164,36 @@ export class FidelidadeComponent implements OnInit {
       return;
     }
 
+    // Gera o próximo ID
+    const proximoId =
+      this.cuponsResgatados.length > 0
+        ? Math.max(...this.cuponsResgatados.map((c) => c.id)) + 1
+        : 1;
+
+    // Cria um novo código
+    const novoCodigo = `${cupom.codigoBase}-${proximoId}`;
+
     // Desconta os pontos
     this.pontos -= cupom.pontos;
 
     localStorage.setItem('pontosFidelidade', this.pontos.toString());
 
-    // Libera o cupom
+    // Cria um novo registro sem apagar os anteriores
+    const novoCupom: Cupom = {
+      ...cupom,
+      id: proximoId,
+      codigo: novoCodigo,
+      resgatado: true,
+      utilizado: false,
+    };
+
+    this.cuponsResgatados.push(novoCupom);
+
+    // Atualiza o cartão na tela
+    cupom.id = proximoId;
+    cupom.codigo = novoCodigo;
     cupom.resgatado = true;
+    cupom.utilizado = false;
 
     this.salvarCupons();
 
