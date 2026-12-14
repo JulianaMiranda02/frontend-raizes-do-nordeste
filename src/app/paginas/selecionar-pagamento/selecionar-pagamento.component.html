@@ -45,59 +45,64 @@
             </span>
         </div>
 
-        <mat-form-field appearance="fill" class="campo-cupom">
-            <mat-label>Código do cupom</mat-label>
-            <input matInput type="text" [(ngModel)]="codigoCupom">
-        </mat-form-field>
-    </div>
-    <button mat-raised-button color="primary" class="btn-aplicar-cupom" (click)="aplicarCupom()">
-        Aplicar desconto
-    </button>
 
-    <p *ngIf="mensagemCupom" [ngClass]="{
+        <div class="cupom-container">
+
+            <mat-form-field appearance="fill" class="campo-cupom">
+                <mat-label>Código do cupom</mat-label>
+                <input matInput type="text" [(ngModel)]="codigoCupom">
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" class="btn-aplicar-cupom" (click)="aplicarCupom()">
+                Aplicar
+            </button>
+
+        </div>
+
+
+        <p *ngIf="mensagemCupom" [ngClass]="{
     'sucesso-cupom': cupomAplicado,
-    'erro-cupom': !cupomAplicado
-}">
-        {{ mensagemCupom }}
-    </p>
+    'erro-cupom': !cupomAplicado}">
+            {{ mensagemCupom }}
+        </p>
 
-    <!-- Opção 1: Pagar pelo App -->
-    <p class="subtitulo">Escolha a opção abaixo:</p>
+        <!-- Opção 1: Pagar pelo App -->
+        <p class="subtitulo">Escolha a opção abaixo:</p>
 
-    <mat-radio-group [(ngModel)]="tipoPagar" class="grupo-pagamento">
+        <mat-radio-group [(ngModel)]="tipoPagar" class="grupo-pagamento">
 
-        <!-- Opção 1 - Pagar pelo app -->
-        <mat-card>
-            <mat-card-header>
-                <mat-radio-button value="app">Pagar pelo App</mat-radio-button>
-            </mat-card-header>
-            <div class="conteudo">
-                <mat-card-content>
-                    <p>Faça o pagamento de forma facilitada</p>
-                </mat-card-content>
-            </div>
-        </mat-card>
+            <!-- Opção 1 - Pagar pelo app -->
+            <mat-card>
+                <mat-card-header>
+                    <mat-radio-button value="app">Pagar pelo App</mat-radio-button>
+                </mat-card-header>
+                <div class="conteudo">
+                    <mat-card-content>
+                        <p>Faça o pagamento de forma facilitada</p>
+                    </mat-card-content>
+                </div>
+            </mat-card>
 
-        <!-- Opção 2 - Pagar ao receber ou retirar -->
-        <mat-card>
-            <mat-card-header>
-                <mat-radio-button value="receber">Pagar ao Receber/Retirar</mat-radio-button>
-            </mat-card-header>
-            <div class="conteudo">
-                <mat-card-content>
-                    <p>Pague ao receber/retirar</p>
-                </mat-card-content>
-            </div>
-        </mat-card>
+            <!-- Opção 2 - Pagar ao receber ou retirar -->
+            <mat-card>
+                <mat-card-header>
+                    <mat-radio-button value="receber">Pagar ao Receber/Retirar</mat-radio-button>
+                </mat-card-header>
+                <div class="conteudo">
+                    <mat-card-content>
+                        <p>Pague ao receber/retirar</p>
+                    </mat-card-content>
+                </div>
+            </mat-card>
 
-    </mat-radio-group>
+        </mat-radio-group>
 
-    <div class="acoes-selecionar-pagamento">
-        <button mat-raised-button color="primary" class="btn-continuar" (click)="continuar()">Continuar</button>
+        <div class="acoes-selecionar-pagamento">
+            <button mat-raised-button color="primary" class="btn-continuar" (click)="continuar()">Continuar</button>
+        </div>
+
     </div>
 
-</div>
-
-<!-- Falta fazer funcionaliade do fluxo de entrega (pagar pelo app) link externo
+    <!-- Falta fazer funcionaliade do fluxo de entrega (pagar pelo app) link externo
  Falta fazer funcionalidade do fluxo de retirada (pagar pelo app) link externo tambem. -->
-<!-- Falta fazer funcionaliade aplicar o cupom na tela de pagamento no pagar pelo app somente -->
+    <!-- Falta fazer funcionaliade aplicar o cupom na tela de pagamento no pagar pelo app somente -->

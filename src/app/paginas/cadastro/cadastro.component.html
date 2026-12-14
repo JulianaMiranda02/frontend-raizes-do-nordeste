@@ -1,5 +1,5 @@
 <h1>Criar conta</h1>
-<form>
+<form [formGroup]="formulario">
     <mat-form-field>
         <mat-label>Nome e sobrenome</mat-label>
         <input matInput>
@@ -35,11 +35,20 @@
     </mat-form-field>
 
     <div class="check">
-        <section>
-            <mat-checkbox>Li e concordo com Política
-                de Privacidade e com uso dos meus dados (LGPD)</mat-checkbox>
-        </section>
-    </div>
+    <section>
+        <mat-checkbox formControlName="aceitouPrivacidade">
+            Li e concordo com a
+            <a
+                href="assets/documentos/Politica_de_Privacidade_Raizes_do_Nordeste.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="$event.stopPropagation()">
+                Política de Privacidade
+            </a>
+            e com o uso dos meus dados (LGPD).
+        </mat-checkbox>
+    </section>
+</div>
 
     <div class="check">
         <section>

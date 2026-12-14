@@ -25,7 +25,7 @@ import { SelecaoEntregaComponent } from './paginas/selecao-entrega/selecao-entre
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatRadioModule } from '@angular/material/radio';
 import { DadosEntregaComponent } from './paginas/dados-entrega/dados-entrega.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/selecionar-pagamento.component';
 import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
 import { FidelidadeComponent } from './paginas/fidelidade/fidelidade.component';
@@ -33,6 +33,7 @@ import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.compon
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { ConfirmarPedidoDialogComponent } from './paginas/confirmar-pedido-dialog/confirmar-pedido-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
+
 
 
 @NgModule({
@@ -74,6 +75,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatRadioModule,
     MatButtonToggleModule,
     MatDialogModule,
+    ReactiveFormsModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
