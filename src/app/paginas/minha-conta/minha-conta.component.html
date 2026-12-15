@@ -14,15 +14,42 @@
         <mat-icon matSuffix>edit</mat-icon>
     </mat-form-field>
 
-    <mat-form-field>
-        <mat-label>Senha</mat-label>
-        <input matInput [(ngModel)]="senha" name="senha" type="password">
+    <!-- Senha atual -->
+<mat-form-field>
+    <mat-label>Senha atual</mat-label>
+    <input matInput [value]="senhaAtual" [type]="esconderSenhaAtual ? 'password' : 'text'"
+           readonly>
 
-        <mat-icon matSuffix>
-            edit
+           <button mat-icon-button
+            matSuffix
+            type="button"
+            (click)="esconderSenhaAtual = !esconderSenhaAtual">
+
+        <mat-icon>
+            {{ esconderSenhaAtual ? 'visibility_off' : 'visibility' }}
         </mat-icon>
 
-    </mat-form-field>
+    </button>
+    
+</mat-form-field>
+
+<!-- Nova senha -->
+<mat-form-field>
+    <mat-label>Nova senha</mat-label>
+    <input matInput
+           [(ngModel)]="novaSenha"
+           name="novaSenha"
+           [type]="esconderSenha ? 'password' : 'text'">
+
+    <button mat-icon-button
+            matSuffix
+            type="button"
+            (click)="esconderSenha = !esconderSenha">
+        <mat-icon>
+            {{ esconderSenha ? 'visibility_off' : 'visibility' }}
+        </mat-icon>
+    </button>
+</mat-form-field>
 
     <h3>Preferências</h3>
 

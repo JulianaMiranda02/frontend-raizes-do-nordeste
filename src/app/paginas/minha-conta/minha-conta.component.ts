@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmarExclusaoComponent } from '../confirmar-exclusao/confirmar-exclusao.component';
 
 interface Usuario {
   nome: string;
@@ -18,7 +20,11 @@ interface Usuario {
 export class MinhaContaComponent implements OnInit {
   nome: string = '';
   email: string = '';
-  senha: string = '';
+
+  senhaAtual: string = '';
+  novaSenha: string = '';
+  esconderSenha: boolean = true;
+  esconderSenhaAtual: boolean = true;
 
   aceitaPromocoes: boolean = false;
 
@@ -28,6 +34,7 @@ export class MinhaContaComponent implements OnInit {
   constructor(
     private router: Router,
     private snackBar: MatSnackBar,
+    private dialog: MatDialog,
   ) {}
 
   ngOnInit(): void {
@@ -61,25 +68,33 @@ export class MinhaContaComponent implements OnInit {
     // Preenche os campos automaticamente
     this.nome = usuario.nome;
     this.email = usuario.email;
-    this.senha = usuario.senha;
-    this.aceitaPromocoes = usuario.aceitouPromocoes;
+    this.senhaAtual = usuario.senha;
+    this.novaSenha = '';
+    this.aceitaPromocoes = usuario.aceitouPromocoes ?? false;
 
     this.emailOriginal = usuario.email;
   }
 
   // Salvar alterações
   salvarAlteracoes(): void {
-    // Validação dos campos
+    // Validação dos campos pessoais
     if (
       !this.nome.trim() ||
       this.nome.trim().length < 3 ||
       !this.email.trim() ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim()) ||
-      !this.senha ||
-      this.senha.length < 6
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim())
     ) {
+      this.snackBar.open('Verifique seu nome e e-mail.', 'Fechar', {
+        duration: 3000,
+      });
+
+      return;
+    }
+
+    // Valida a nova senha somente se foi preenchida
+    if (this.novaSenha.trim() !== '' && this.novaSenha.length < 6) {
       this.snackBar.open(
-        'Verifique os dados preenchidos. A senha deve ter pelo menos 6 caracteres.',
+        'A nova senha deve ter pelo menos 6 caracteres.',
         'Fechar',
         { duration: 3000 },
       );
@@ -98,7 +113,7 @@ export class MinhaContaComponent implements OnInit {
     const emailExiste = usuarios.some(
       (usuario) =>
         usuario.email.toLowerCase() === novoEmail &&
-        usuario.email !== this.emailOriginal,
+        usuario.email.toLowerCase() !== this.emailOriginal.toLowerCase(),
     );
 
     if (emailExiste) {
@@ -111,7 +126,8 @@ export class MinhaContaComponent implements OnInit {
 
     // Localiza o usuário atual
     const indice = usuarios.findIndex(
-      (usuario) => usuario.email === this.emailOriginal,
+      (usuario) =>
+        usuario.email.toLowerCase() === this.emailOriginal.toLowerCase(),
     );
 
     if (indice === -1) {
@@ -122,12 +138,16 @@ export class MinhaContaComponent implements OnInit {
       return;
     }
 
+    // Define qual senha será salva
+    const senhaParaSalvar =
+      this.novaSenha.trim() !== '' ? this.novaSenha : this.senhaAtual;
+
     // Atualiza os dados do usuário
     usuarios[indice] = {
       ...usuarios[indice],
       nome: this.nome.trim(),
       email: novoEmail,
-      senha: this.senha,
+      senha: senhaParaSalvar,
       aceitouPromocoes: this.aceitaPromocoes,
     };
 
@@ -143,6 +163,9 @@ export class MinhaContaComponent implements OnInit {
       }),
     );
 
+    // Atualiza os dados da tela
+    this.senhaAtual = senhaParaSalvar;
+    this.novaSenha = '';
     this.emailOriginal = novoEmail;
 
     this.snackBar.open('Seus dados foram atualizados com sucesso!', 'Fechar', {
@@ -159,23 +182,31 @@ export class MinhaContaComponent implements OnInit {
     this.router.navigate(['/login']);
   }
 
-  // Excluir conta
+  // Abrir modal para confirmar exclusão
   excluirConta(): void {
-    const confirmar = window.confirm(
-      'Tem certeza que deseja excluir sua conta? Essa ação não poderá ser desfeita.',
-    );
+    const dialogRef = this.dialog.open(ConfirmarExclusaoComponent, {
+      width: '350px',
+      autoFocus: 'first-tabbable',
+      restoreFocus: true,
+    });
 
-    if (!confirmar) {
-      return;
-    }
+    dialogRef.afterClosed().subscribe((resultado) => {
+      if (resultado === true) {
+        this.confirmarExclusao();
+      }
+    });
+  }
 
+  // Excluir conta após confirmação
+  confirmarExclusao(): void {
     const usuarios: Usuario[] = JSON.parse(
       localStorage.getItem('usuarios') || '[]',
     );
 
     // Remove somente o usuário atual
     const usuariosAtualizados = usuarios.filter(
-      (usuario) => usuario.email !== this.emailOriginal,
+      (usuario) =>
+        usuario.email.toLowerCase() !== this.emailOriginal.toLowerCase(),
     );
 
     localStorage.setItem('usuarios', JSON.stringify(usuariosAtualizados));
@@ -189,7 +220,6 @@ export class MinhaContaComponent implements OnInit {
     this.router.navigate(['/login']);
   }
 }
-// Falta arrumar minha conta tem mostrar para usuario primeiro a senha atual e depois permitir alterar
 
- /* Observação: para trabalho fiticio  login de usuários e senha  pode usar o localStorage.
+/* Observação: para trabalho fiticio  login de usuários e senha  pode usar o localStorage.
 Para uma aplicação real deve ser armazenadas informações de usuário num banco de dados com hash para maior segurança no backend... */
