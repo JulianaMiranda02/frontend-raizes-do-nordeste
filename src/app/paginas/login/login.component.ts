@@ -82,3 +82,5 @@ export class LoginComponent {
     this.router.navigate(['/cardapio']);
   }
 }
+
+// Falta colocar opção esqueceu senha para o usuário

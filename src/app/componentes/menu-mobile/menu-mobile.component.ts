@@ -42,6 +42,7 @@ export class MenuMobileComponent {
       this.router.url === '/acompanhar-pedido' ||
       this.router.url === '/meus-pedidos' ||
       this.router.url === '/fidelidade' 
+      
     );
   }
 
