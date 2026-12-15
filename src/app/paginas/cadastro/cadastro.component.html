@@ -1,61 +1,88 @@
 <h1>Criar conta</h1>
-<form [formGroup]="formulario">
+<form [formGroup]="formulario" (ngSubmit)="cadastrar()">
     <mat-form-field>
         <mat-label>Nome e sobrenome</mat-label>
-        <input matInput>
+        <input matInput formControlName="nome">
+
+        <mat-error *ngIf="formulario.get('nome')?.hasError('required')">
+            Informe seu nome.
+        </mat-error>
+
     </mat-form-field>
 
     <mat-form-field>
         <mat-label>Email</mat-label>
-        <input matInput>
+        <input matInput type="email" formControlName="email">
+
+        <mat-error *ngIf="formulario.get('email')?.hasError('required')">
+            Informe seu e-mail.
+        </mat-error>
+
+        <mat-error *ngIf="formulario.get('email')?.hasError('email')">
+            Informe um e-mail válido.
+        </mat-error>
     </mat-form-field>
 
     <mat-form-field>
         <mat-label>Senha</mat-label>
-        <input matInput [type]="esconderSenha ? 'password' : 'text'">
+        <input matInput formControlName="senha" [type]="esconderSenha ? 'password' : 'text'">
 
         <button mat-icon-button matSuffix type="button" (click)="esconderSenha = !esconderSenha">
             <mat-icon>
                 {{ esconderSenha ? 'visibility_off' : 'visibility' }}
             </mat-icon>
         </button>
+
+        <mat-error *ngIf="formulario.get('senha')?.hasError('required')">
+            Informe sua senha.
+        </mat-error>
+
+        <mat-error *ngIf="formulario.get('senha')?.hasError('minlength')">
+            A senha deve ter pelo menos 6 caracteres.
+        </mat-error>
+
     </mat-form-field>
 
     <mat-form-field>
         <mat-label>Confirmar senha</mat-label>
-        <input matInput [type]="esconderConfirmar ? 'password' : 'text'">
+        <input matInput formControlName="confirmarSenha" [type]="esconderConfirmar ? 'password' : 'text'">
 
         <button mat-icon-button matSuffix type="button" (click)="esconderConfirmar = !esconderConfirmar">
 
             <mat-icon>
                 {{ esconderConfirmar ? 'visibility_off' : 'visibility' }}
             </mat-icon>
-
         </button>
+
+        <mat-error *ngIf="formulario.get('confirmarSenha')?.hasError('required')">
+            Confirme sua senha.
+        </mat-error>
+
+        <mat-error *ngIf="formulario.hasError('senhasDiferentes')">
+            As senhas não coincidem.
+        </mat-error>
+
     </mat-form-field>
 
     <div class="check">
-    <section>
-        <mat-checkbox formControlName="aceitouPrivacidade">
-            Li e concordo com a
-            <a
-                href="assets/documentos/Politica_de_Privacidade_Raizes_do_Nordeste.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                (click)="$event.stopPropagation()">
-                Política de Privacidade
-            </a>
-            e com o uso dos meus dados (LGPD).
-        </mat-checkbox>
-    </section>
-</div>
+        <section>
+            <mat-checkbox formControlName="aceitouPrivacidade">
+                Li e concordo com a
+                <a href="assets/documentos/Politica_de_Privacidade_Raizes_do_Nordeste.pdf" target="_blank"
+                    rel="noopener noreferrer" (click)="$event.stopPropagation()">
+                    Política de Privacidade
+                </a>
+                e com o uso dos meus dados (LGPD).
+            </mat-checkbox>
+        </section>
+    </div>
 
     <div class="check">
         <section>
-            <mat-checkbox>Aceito receber promoções
+            <mat-checkbox formControlName="aceitouPromocoes">Aceito receber promoções
                 e campanhas personalizadas</mat-checkbox>
         </section>
     </div>
 
-    <button mat-raised-button color="primary">Cadastrar</button>
+    <button mat-raised-button color="primary" type="submit">Cadastrar</button>
 </form>
