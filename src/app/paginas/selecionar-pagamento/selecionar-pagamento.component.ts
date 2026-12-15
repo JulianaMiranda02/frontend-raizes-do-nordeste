@@ -32,21 +32,19 @@ export class SelecionarPagamentoComponent {
   ) {}
 
   // Verifica se o produto pertence à categoria do cupom
-categoriaCompativel(
-  categoriaProduto: string,
-  categoriaCupom: string,
-): boolean {
+  categoriaCompativel(
+    categoriaProduto: string,
+    categoriaCupom: string,
+  ): boolean {
+    const normalizar = (texto: string) =>
+      texto
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
 
-  const normalizar = (texto: string) =>
-    texto
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .trim();
-
-  return normalizar(categoriaProduto) === normalizar(categoriaCupom);
-}
-   
+    return normalizar(categoriaProduto) === normalizar(categoriaCupom);
+  }
 
   // Exibe mensagens de validação
   exibirMensagem(mensagem: string, sucesso: boolean): void {
@@ -107,6 +105,7 @@ categoriaCompativel(
         return;
       }
 
+      // aplicar desconto
       this.carrinhoService.aplicarDescontoCupom(
         cupom.codigo,
         cupom.categoria,
@@ -150,7 +149,7 @@ categoriaCompativel(
     );
   }
 
-  continuar() {
+  continuar(): void {
     if (this.tipoPagar === '') {
       this.snackBar.open('Selecione uma opção para continuar!', 'FECHAR', {
         duration: 3500,
@@ -172,13 +171,28 @@ categoriaCompativel(
 
     dialogRef.afterClosed().subscribe((resultado) => {
       if (resultado === true) {
-        // arrumar a opção pagar pelo app depois
+        // Salva o pedido e recupera os dados
+        const pedidoSalvo = this.carrinhoService.salvarPedido();
+
+        if (!pedidoSalvo) {
+          return;
+        }
+
         if (this.tipoPagar === 'app') {
-          this.router.navigate(['/pagar-app']);
+          // Endereço para retornar ao Raízes do Nordeste
+          const retorno = `${window.location.origin}/acompanhar-pedido?pedido=${pedidoSalvo.numero}`;
+
+          // Envia número e valor do pedido
+          const parametros = new URLSearchParams({
+            pedido: pedidoSalvo.numero.toString(),
+            valor: pedidoSalvo.total.toFixed(2),
+            retorno: retorno,
+          });
+
+          // Redireciona para pagamento fictício
+          window.location.href = `https://julianamiranda02.github.io/pagamento-ficticio/?${parametros.toString()}`;
         } else {
-          // Salva os produtos como pedido
-          this.carrinhoService.salvarPedido();
-          // Após salvar o pedido, navega para a página de acompanhar o pedido
+          // Pagamento ao receber ou retirar
           this.router.navigate(['/acompanhar-pedido']);
         }
       }

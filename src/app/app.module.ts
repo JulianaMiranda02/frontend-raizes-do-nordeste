@@ -33,6 +33,7 @@ import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.compon
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { ConfirmarPedidoDialogComponent } from './paginas/confirmar-pedido-dialog/confirmar-pedido-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MinhaContaComponent } from './paginas/minha-conta/minha-conta.component';
 
 
 
@@ -53,6 +54,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     FidelidadeComponent,
     MeusPedidosComponent,
     ConfirmarPedidoDialogComponent,
+    MinhaContaComponent,
   ],
   imports: [
     BrowserModule,

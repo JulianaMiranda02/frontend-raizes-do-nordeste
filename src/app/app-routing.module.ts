@@ -10,6 +10,7 @@ import { SelecionarPagamentoComponent } from './paginas/selecionar-pagamento/sel
 import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanhar-pedido.component';
 import { FidelidadeComponent } from './paginas/fidelidade/fidelidade.component';
 import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.component';
+import { MinhaContaComponent } from './paginas/minha-conta/minha-conta.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -22,6 +23,7 @@ const routes: Routes = [
   { path: 'acompanhar-pedido', component: AcompanharPedidoComponent },
   { path: 'fidelidade', component: FidelidadeComponent },
   { path: 'meus-pedidos', component: MeusPedidosComponent },
+  { path: 'minha-conta', component: MinhaContaComponent },
 
 ];
 

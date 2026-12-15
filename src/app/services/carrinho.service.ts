@@ -14,6 +14,7 @@ export interface Pedido {
   tipoEntrega: string;
   unidadeSelecionada: string;
   dadosEntrega: any;
+  formaPagamento: string;
 }
 
 @Injectable({
@@ -165,6 +166,9 @@ export class CarrinhoService {
       tipoEntrega: this.tipoEntrega,
       unidadeSelecionada: this.unidadeSelecionada,
       dadosEntrega: JSON.parse(localStorage.getItem('dadosEntrega') || '{}'),
+
+      // Registra a forma de pagamento escolhida
+      formaPagamento: localStorage.getItem('formaPagamento') || 'receber',
     };
 
     // Recupera o histórico de pedidos
