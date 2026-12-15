@@ -3,15 +3,15 @@
 </div>
 <h1>Bem - vindo!</h1>
 <p>Raízes do Nordeste</p>
-<form>
+<form [formGroup]="formulario" (ngSubmit)="entrar()">
     <mat-form-field>
         <mat-label>Email</mat-label>
-        <input matInput>
+        <input matInput type="email" formControlName="email">
     </mat-form-field>
 
     <mat-form-field>
         <mat-label>Senha</mat-label>
-        <input matInput [type]="esconderSenha ? 'password' : 'text'">
+        <input matInput formControlName="senha" [type]="esconderSenha ? 'password' : 'text'">
 
         <button mat-icon-button matSuffix type="button" (click)="esconderSenha = !esconderSenha">
             <mat-icon>
@@ -20,7 +20,7 @@
         </button>
     </mat-form-field>
 
-    <button mat-raised-button color="primary" class="botao-entrar" routerLink="/cardapio">Entrar</button>
+    <button mat-raised-button color="primary" class="botao-entrar" type="submit">Entrar</button>
 </form>
 <p>Ainda não tem conta?</p>
 <a routerLink="/cadastro">Cadastre-se</a>
