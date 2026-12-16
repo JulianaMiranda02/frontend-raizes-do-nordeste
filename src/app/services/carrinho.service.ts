@@ -23,6 +23,13 @@ export interface Pedido {
 export class CarrinhoService {
   constructor() {}
 
+  // Verifica se existe um usuário logado
+  usuarioEstaLogado(): boolean {
+    const usuario = localStorage.getItem('usuarioLogado');
+
+    return usuario !== null;
+  }
+
   // Lista de produtos do carrinho
   carrinho: Produto[] = [];
 
@@ -128,6 +135,13 @@ export class CarrinhoService {
 
   // Finaliza e salva um pedido
   salvarPedido(): Pedido | null {
+
+    
+    // Impede finalizar pedido sem estar logado
+    if (!this.usuarioEstaLogado()) {
+      return null;
+    }
+
     if (this.carrinho.length === 0) {
       console.log('Carrinho vazio. Não foi possível finalizar.');
       return null;

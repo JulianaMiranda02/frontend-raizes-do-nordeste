@@ -11,19 +11,20 @@ import { AcompanharPedidoComponent } from './paginas/acompanhar-pedido/acompanha
 import { FidelidadeComponent } from './paginas/fidelidade/fidelidade.component';
 import { MeusPedidosComponent } from './paginas/meus-pedidos/meus-pedidos.component';
 import { MinhaContaComponent } from './paginas/minha-conta/minha-conta.component';
+import { AutenticacaoGuard } from './guards/autenticacao.guard';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'cadastro', component: CadastroComponent },
   { path: 'cardapio', component: CardapioComponent },
-  { path: 'carrinho', component: CarrinhoComponent },
-  { path: 'selecao-entrega', component: SelecaoEntregaComponent },
-  { path: 'dados-entrega', component: DadosEntregaComponent },
-  { path: 'selecionar-pagamento', component: SelecionarPagamentoComponent },
-  { path: 'acompanhar-pedido', component: AcompanharPedidoComponent },
-  { path: 'fidelidade', component: FidelidadeComponent },
-  { path: 'meus-pedidos', component: MeusPedidosComponent },
-  { path: 'minha-conta', component: MinhaContaComponent },
+  { path: 'carrinho', component: CarrinhoComponent, canActivate: [AutenticacaoGuard]},
+  { path: 'selecao-entrega', component: SelecaoEntregaComponent, canActivate: [AutenticacaoGuard] },
+  { path: 'dados-entrega', component: DadosEntregaComponent, canActivate: [AutenticacaoGuard] },
+  { path: 'selecionar-pagamento', component: SelecionarPagamentoComponent, canActivate: [AutenticacaoGuard] },
+  { path: 'acompanhar-pedido', component: AcompanharPedidoComponent, canActivate: [AutenticacaoGuard] },
+  { path: 'fidelidade', component: FidelidadeComponent, canActivate: [AutenticacaoGuard] },
+  { path: 'meus-pedidos', component: MeusPedidosComponent, canActivate: [AutenticacaoGuard] },
+  { path: 'minha-conta', component: MinhaContaComponent, canActivate: [AutenticacaoGuard] },
 
 ];
 
