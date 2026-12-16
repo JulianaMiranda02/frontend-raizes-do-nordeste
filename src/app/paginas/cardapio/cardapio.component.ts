@@ -70,7 +70,7 @@ export class CardapioComponent implements OnInit {
 
 // Mostra a mensagem de produto adicionado ao carrinho para o usuário 
     this.snackBar.open(
-    'Produto adicionado ao carrinho !',
+    'Produto adicionado ao carrinho!',
     'Fechar',
     {
       duration: 2000,

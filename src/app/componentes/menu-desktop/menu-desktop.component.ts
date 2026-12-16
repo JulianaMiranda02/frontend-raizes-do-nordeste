@@ -11,11 +11,17 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 // Classe responsável pelo comportamento do menu desktop.
 export class MenuDesktopComponent {
+  nomeUsuario: string = '';
+
   constructor(
     private carrinhoService: CarrinhoService,
     private router: Router,
     private snackBar: MatSnackBar,
-  ) {}
+  ) {
+    const usuario = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
+
+    this.nomeUsuario = usuario ? usuario.nome.split(' ')[0] : '';
+  }
 
   // Verifica se a rota atual é a página do carrinho
   get estaNoCarrinho(): boolean {
@@ -37,7 +43,7 @@ export class MenuDesktopComponent {
       this.router.url === '/selecionar-pagamento' ||
       this.router.url === '/acompanhar-pedido' ||
       this.router.url === '/meus-pedidos' ||
-      this.router.url === '/fidelidade' 
+      this.router.url === '/fidelidade'
     );
   }
 
@@ -54,5 +60,11 @@ export class MenuDesktopComponent {
     }
 
     this.router.navigate(['/carrinho']);
+  }
+
+  sair(): void {
+    localStorage.removeItem('usuarioLogado');
+    this.nomeUsuario = '';
+    this.router.navigate(['/cardapio']);
   }
 }

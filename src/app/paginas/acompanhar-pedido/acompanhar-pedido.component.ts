@@ -28,6 +28,7 @@ export class AcompanharPedidoComponent implements OnInit {
 
   etapasPedido: string[] = [];
 
+  desconto: number = 0;
 
   // Dados das unidades
   unidades: any = {
@@ -79,6 +80,9 @@ export class AcompanharPedidoComponent implements OnInit {
     // Recupera o frete
     this.frete = pedido.frete;
 
+    // Recupera o desconto
+    this.desconto = pedido.desconto || 0;
+
     // Recupera o total
     this.totalPedido = pedido.total;
 
@@ -101,8 +105,6 @@ export class AcompanharPedidoComponent implements OnInit {
     console.log('Pedido selecionado:', pedido);
 
     console.log('Produtos do pedido:', this.carrinhoService.pedidoFinalizado);
-
-
   }
 
   // Método responsável por calcular o horário de uma etapa do pedido
@@ -140,5 +142,4 @@ export class AcompanharPedidoComponent implements OnInit {
   verPontos() {
     this.router.navigate(['/fidelidade']);
   }
-  
 }

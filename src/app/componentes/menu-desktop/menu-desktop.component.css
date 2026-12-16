@@ -41,3 +41,8 @@
   height: 80px;
   object-fit: contain;
 }
+
+.mat-mdc-button:not(:disabled) {
+  color: #333;
+  font-size: 16px;
+}

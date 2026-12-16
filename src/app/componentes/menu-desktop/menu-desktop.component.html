@@ -8,7 +8,42 @@
         <a routerLink="/cardapio">Cardápio</a>
         <a routerLink="/meus-pedidos">Meus pedidos</a>
         <a routerLink="/fidelidade">Fidelidade</a>
-        <a routerLink="/minha-conta">Conta</a>
+        
+         <!-- Conta do usuário -->
+        <button mat-button [matMenuTriggerFor]="menuConta">
+            {{ nomeUsuario ? 'Olá, ' + nomeUsuario : 'Conta' }}
+            <mat-icon>keyboard_arrow_down</mat-icon>
+        </button>
+
+        <mat-menu #menuConta="matMenu">
+
+            <ng-container *ngIf="!nomeUsuario">
+                <button mat-menu-item routerLink="/login">
+                    <mat-icon>login</mat-icon>
+                    Entrar
+                </button>
+
+                <button mat-menu-item routerLink="/cadastro">
+                    <mat-icon>person_add</mat-icon>
+                    Fazer cadastro
+                </button>
+            </ng-container>
+
+            <ng-container *ngIf="nomeUsuario">
+                <button mat-menu-item routerLink="/minha-conta">
+                    <mat-icon>person</mat-icon>
+                    Minha Conta
+                </button>
+
+                <button mat-menu-item (click)="sair()">
+                    <mat-icon>logout</mat-icon>
+                    Sair
+                </button>
+            </ng-container>
+
+        </mat-menu>
+
+
         <a *ngIf="!estaNoCarrinho && !esconderCarrinho" (click)="irParaCarrinho()">
             <mat-icon matBadge="{{mostrarQuantidadeItens()}}">
                 shopping_cart

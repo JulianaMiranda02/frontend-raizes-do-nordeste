@@ -27,8 +27,11 @@
       </div>
 
       <div class="previsao">
-        <p>Previsão Entrega:</p>
-        <p>10 Minutos</p>
+        <p *ngIf="tipoEntrega === 'entrega'">Previsão Entrega:</p>
+        <p *ngIf="tipoEntrega === 'entrega'">10 Minutos</p>
+
+        <p *ngIf="tipoEntrega === 'retirada'">Previsão para Retirada:</p>
+        <p *ngIf="tipoEntrega === 'retirada'">10 Minutos</p>
       </div>
     </div>
 
@@ -160,6 +163,16 @@
               {{ frete | currency:'BRL' }}
             </p>
           </div>
+
+          <!-- Desconto -->
+          <div class="linha-resumo">
+            <p>
+              Desconto:
+              {{ desconto | currency:'BRL' }}
+            </p>
+          </div>
+
+
           <div class="linha-resumo total">
             <p>
               Total:
@@ -217,5 +230,3 @@
       <button mat-raised-button color="primary" class="btn-pontos" (click)="verPontos()">Ver meus pontos</button>
     </div>
   </div>
-
-  

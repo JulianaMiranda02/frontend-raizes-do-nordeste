@@ -10,6 +10,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrls: ['./menu-mobile.component.css'],
 })
 export class MenuMobileComponent {
+
+
   constructor(
     private menuService: MenuService,
     private carrinhoService: CarrinhoService,

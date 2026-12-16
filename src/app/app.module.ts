@@ -34,8 +34,8 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { ConfirmarPedidoDialogComponent } from './paginas/confirmar-pedido-dialog/confirmar-pedido-dialog.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MinhaContaComponent } from './paginas/minha-conta/minha-conta.component';
-
-
+import { ConfirmarExclusaoComponent } from './paginas/confirmar-exclusao/confirmar-exclusao.component';
+import { MatMenuModule } from '@angular/material/menu';
 
 @NgModule({
   declarations: [
@@ -55,6 +55,7 @@ import { MinhaContaComponent } from './paginas/minha-conta/minha-conta.component
     MeusPedidosComponent,
     ConfirmarPedidoDialogComponent,
     MinhaContaComponent,
+    ConfirmarExclusaoComponent,
   ],
   imports: [
     BrowserModule,
@@ -78,6 +79,7 @@ import { MinhaContaComponent } from './paginas/minha-conta/minha-conta.component
     MatButtonToggleModule,
     MatDialogModule,
     ReactiveFormsModule,
+    MatMenuModule,
   ],
   providers: [],
   bootstrap: [AppComponent],

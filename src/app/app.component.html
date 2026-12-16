@@ -12,8 +12,48 @@
             <a (click)="fecharMenu()" routerLink="/cardapio">Cardápio</a>
             <a (click)="fecharMenu()" routerLink="/meus-pedidos">Meus pedidos</a>
             <a (click)="fecharMenu()" routerLink="/fidelidade">Fidelidade</a>
-            <a (click)="fecharMenu()" routerLink="/conta">Conta</a>
+
+            <a [matMenuTriggerFor]="menuConta" class="link-conta">
+                {{ nomeUsuario ? nomeUsuario : 'Conta' }}
+            </a>
+
+            <mat-menu #menuConta="matMenu">
+
+                <!-- Quando não estiver logado -->
+                <ng-container *ngIf="!estaLogado">
+
+                    <button mat-menu-item routerLink="/login" (click)="fecharMenu()">
+                        <mat-icon>login</mat-icon>
+                        <span>Entrar</span>
+                    </button>
+
+                    <button mat-menu-item routerLink="/cadastro" (click)="fecharMenu()">
+                        <mat-icon>person_add</mat-icon>
+                        <span>Fazer cadastro</span>
+                    </button>
+
+                </ng-container>
+
+                <!-- Quando estiver logado -->
+                <ng-container *ngIf="estaLogado">
+
+                    <button mat-menu-item routerLink="/minha-conta" (click)="fecharMenu()">
+                        <mat-icon>person</mat-icon>
+                        <span>Minha Conta</span>
+                    </button>
+
+                    <button mat-menu-item (click)="sair()">
+                        <mat-icon>logout</mat-icon>
+                        <span>Sair da conta</span>
+                    </button>
+
+                </ng-container>
+
+            </mat-menu>
+
         </nav>
     </mat-drawer>
+
+
     <router-outlet></router-outlet>
 </mat-drawer-container>

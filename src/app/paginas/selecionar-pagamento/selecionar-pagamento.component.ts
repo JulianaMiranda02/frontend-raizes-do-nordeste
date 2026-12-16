@@ -179,14 +179,12 @@ export class SelecionarPagamentoComponent {
         }
 
         if (this.tipoPagar === 'app') {
-          // Endereço para retornar ao Raízes do Nordeste
-          const retorno = `${window.location.origin}/acompanhar-pedido?pedido=${pedidoSalvo.numero}`;
+          // Endereço para retornar ao Raízes do Nordest
 
           // Envia número e valor do pedido
           const parametros = new URLSearchParams({
             pedido: pedidoSalvo.numero.toString(),
             valor: pedidoSalvo.total.toFixed(2),
-            retorno: retorno,
           });
 
           // Redireciona para pagamento fictício

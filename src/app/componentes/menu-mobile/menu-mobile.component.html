@@ -3,6 +3,7 @@
         <mat-icon>menu</mat-icon>
     </button>
 
+     <!-- Carrinho -->
     <button *ngIf="!estaNoCarrinho && !esconderCarrinho"  (click)="irParaCarrinho()" mat-icon-button color="primary">
         <mat-icon matBadge="{{mostrarQuantidadeItens()}}">shopping_cart</mat-icon>
         
