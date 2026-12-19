@@ -1,20 +1,23 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  CanActivate,
+  Router,
+  RouterStateSnapshot,
+  UrlTree,
+} from '@angular/router';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AutenticacaoGuard implements CanActivate {
-
-    constructor(private router: Router) {}
-
+  constructor(private router: Router) {}
 
   canActivate(
     route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
+    state: RouterStateSnapshot,
   ): boolean | UrlTree {
-
     const usuario = localStorage.getItem('usuarioLogado');
 
     if (usuario) {
@@ -23,7 +26,4 @@ export class AutenticacaoGuard implements CanActivate {
 
     return this.router.createUrlTree(['/login']);
   }
-
-  
-  
 }
